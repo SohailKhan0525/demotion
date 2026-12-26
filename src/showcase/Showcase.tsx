@@ -1,11 +1,12 @@
 import React from "react";
 import {
-  AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, getRemotionEnvironment,
+  AbsoluteFill, Audio, OffthreadVideo, Sequence, getRemotionEnvironment,
   getStaticFiles, staticFile, useCurrentFrame,
 } from "remotion";
 import { DataStory } from "../../examples/data-story";
 import { IllustrationThree } from "../../examples/illustration-three";
 import { PromoScene } from "../../examples/promo-scene";
+import { TitleCard } from "../components/TitleCard";
 import { clamp01, spring } from "../core/math";
 import { MotionProject, Shot } from "../engine/MotionProject";
 import { demotionTheme as T } from "../engine/theme";
@@ -17,16 +18,15 @@ import { LaunchV2 } from "../launch-v2/LaunchV2";
 import { PromoLaunch } from "../promo/PromoLaunch";
 import { UpdateFilm } from "../update-film/UpdateFilm";
 import { ComponentGallery } from "./Gallery";
+import { CanvasPrint, Print } from "./Print";
 import { Specimens } from "./Specimens";
 import { SHOWCASE_CHAPTERS, SHOWCASE_COMMAND, showcaseClock, type ShowcaseSource } from "./timeline";
 
 const width = 1920, height = 1080;
-const promoPoster = new URL("../../docs/assets/promo-poster.webp", import.meta.url).href;
-const depthPoster = new URL("../../docs/assets/update-poster.webp", import.meta.url).href;
 const contactPrints = [
-  { label: "Starter", src: new URL("../../docs/assets/starter-preview.png", import.meta.url).href },
-  { label: "Data story", src: new URL("../../docs/assets/data-story-preview.png", import.meta.url).href },
-  { label: "Canvas demo", src: new URL("../../docs/assets/canvas-launch-poster.webp", import.meta.url).href },
+  { label: "Starter", art: <TitleCard text="Every frame is code." /> },
+  { label: "Data story", art: <DataStory /> },
+  { label: "Canvas demo", art: <CanvasPrint /> },
 ];
 const imageSources = {
   starter: "showcase/starter.mp4",
@@ -64,13 +64,13 @@ function Opening() {
     <div style={{ position: "absolute", left: 95, top: 690, width: 780, fontFamily: FONT_FAMILY, fontSize: 47, lineHeight: 1.2, opacity: clamp01(subtitle), transform: `translateY(${(1-subtitle)*24}px)` }}>
       A tour of the React toolkit,<br />its components and its films.
     </div>
-    <div style={{ position: "absolute", top: 163, left: 1088, width: 616, height: 347, border: `7px solid ${T.chalk}`, borderBottomWidth: 20, background: T.chalk,
+    <div style={{ position: "absolute", top: 163, left: 1088, border: `7px solid ${T.chalk}`, borderBottomWidth: 20, background: T.chalk,
       transform: `rotate(7deg) translateY(${(1-firstPrint)*85+drift}px)` }}>
-      <Img src={promoPoster} style={{ display: "block", width: "100%", height: "100%" }} />
+      <Print width={616}><PromoLaunch muted /></Print>
     </div>
-    <div style={{ position: "absolute", top: 454, left: 1073, width: 683, height: 384, border: `7px solid ${T.chalk}`, borderBottomWidth: 20, background: T.chalk,
-      transform: `rotate(-5deg) translateY(${(1-secondPrint)*105-drift}px)`, boxShadow: `0 7px 0 ${T.ink}` }}>
-      <Img src={depthPoster} style={{ display: "block", width: "100%", height: "100%" }} />
+    <div style={{ position: "absolute", top: 454, left: 1073, border: `7px solid ${T.chalk}`, borderBottomWidth: 20, background: T.chalk,
+      transform: `rotate(-5deg) translateY(${(1-secondPrint)*40-drift}px) scale(${.92 + .08 * secondPrint})`, boxShadow: `0 7px 0 ${T.ink}` }}>
+      <Print width={683}><UpdateFilm muted /></Print>
     </div>
     <div style={{ position: "absolute", top: 940, left: 90, right: 90, borderTop: `2px solid ${T.chalk}55`, paddingTop: 25, display: "flex", justifyContent: "space-between", ...mono, fontSize: 25 }}>
       <span>Demotion / The source reel</span><span>React · Remotion · Canvas 2D</span>
@@ -94,8 +94,10 @@ function Closing() {
       Run the CLI with<br />Node.js 22.14+ and npm.
     </div>
     <div style={{ position: "absolute", top: 729, left: 95, display: "flex", gap: 12 }}>
-      {contactPrints.map(({ label, src }) => <div key={label} style={{ width: 202 }}>
-        <Img src={src} style={{ display: "block", width: 202, height: 114, border: `1px solid ${T.ink}55`, boxSizing: "border-box" }} />
+      {contactPrints.map(({ label, art }) => <div key={label} style={{ width: 202 }}>
+        <div style={{ border: `1px solid ${T.ink}55` }}>
+          <Print width={200}>{art}</Print>
+        </div>
         <div style={{ ...mono, marginTop: 9, fontSize: 19 }}>{label}</div>
       </div>)}
     </div>

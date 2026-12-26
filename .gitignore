@@ -10,3 +10,6 @@ public/showcase/
 
 # Generated video exports stay out of the source repository
 *.mp4
+
+# Staged from locked Fontsource packages by npm run build
+public/fonts/*.woff2

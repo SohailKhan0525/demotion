@@ -11,6 +11,8 @@ See how this works in the [Canvas launch film](canvas-film/README.md) and its [a
 
 ## Give readers a first edit
 
+The [12-second speaker demo](showcase/README.md) opens on the same project settings readers can edit. Run `npx @demotion/cli launch`, open `launch.html`, and try changing the accent from Orange to Blue. Save the project to keep a copy.
+
 For visitors without a Node.js setup, the downloadable HTML study is an
 alternative first edit. Open the file in a browser, change the title or tempo,
 then save a frame as a PNG. [Launch title study](../examples/canvas-launch.html)

@@ -4,55 +4,41 @@ Make product launch videos in code. Demotion is an MIT-licensed toolkit for timi
 
 [![CI](https://github.com/SohailKhan0525/demotion/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/SohailKhan0525/demotion/actions/workflows/ci.yml)
 
-[![Watch the Demotion toolkit showcase](https://github.com/SohailKhan0525/demotion/releases/download/v0.5.0/poster.png)](https://github.com/SohailKhan0525/demotion/releases/download/v0.5.0/demotion-showcase.mp4)
+[![Watch the 12-second Demotion product demo](https://github.com/SohailKhan0525/demotion/releases/download/v0.6.0/poster.png)](https://github.com/SohailKhan0525/demotion/releases/download/v0.6.0/demotion-showcase.mp4)
 
-[Watch the full toolkit film](https://github.com/SohailKhan0525/demotion/releases/download/v0.5.0/demotion-showcase.mp4) · [Find the source for a scene](docs/showcase/README.md) · [Repository inventory](docs/showcase/inventory.md)
+[Watch the film](https://github.com/SohailKhan0525/demotion/releases/download/v0.6.0/demotion-showcase.mp4) · [Download the offline editor](https://github.com/SohailKhan0525/demotion/releases/download/v0.6.0/launch.html) · [Rebuild each shot](docs/showcase/README.md)
 
 ## Quick start
 
-Find the film, chapter list and source guide from your terminal:
+**Make the demo yours.** Open the downloaded HTML file, or use Node.js 22.14+ and npm to create it locally.
 
 ```sh
-npx --yes @demotion/cli@0.5.1 showcase
+npx --yes @demotion/cli@0.6.0 launch
 ```
 
-**Make a title card.** Open the standalone HTML in your browser, change the title and tempo, then scrub the twelve beats. **Save frame** exports a PNG. In browsers with video export support, **Export clip** records the animation as a silent video at your chosen tempo. [Download the editable Canvas demo](https://github.com/SohailKhan0525/demotion/releases/download/v0.4.0/canvas-launch.html) · [Watch the 24-second editor walkthrough](https://github.com/SohailKhan0525/demotion/releases/download/v0.4.0/demotion-canvas-launch.mp4)
+Open `launch.html` in a browser. Change the name printed on the speaker, type a headline and choose a color. Press Play to see the code turn into campaign posters. **Save project as HTML** keeps your edits in a new offline file. **Save frame** exports a full HD PNG. **Export clip** records the preview on supported browsers.
 
-With Node.js 22.14+ and npm, you can also create a copy from the published package:
+The speaker, light, lettering and stereo score are generated from code. For a 60 fps MP4 of your saved project, follow the [render guide](docs/showcase/README.md#render-at-60-fps).
 
-```bash
-npx --yes @demotion/cli@0.5.1 demo
-```
+**Start a React video.**
 
-Open `canvas-launch.html` in your browser or text editor. To start a React video project with the published toolkit:
-
-```bash
-npx --yes @demotion/cli@0.5.1 init my-video
+```sh
+npx --yes @demotion/cli@0.6.0 init my-video
 cd my-video
 npm install
 npm start
 ```
 
-**To edit the full toolkit film in Studio**, install Node.js 22.14+, npm, FFmpeg and ffprobe. Prepare its clips and open Studio from the checkout:
+**Explore the toolkit.** Run `npx @demotion/cli showcase` for the current film and source links, or `npx @demotion/cli demo` for the [earlier title editor](docs/canvas-film/README.md). The [longer toolkit tour](docs/showcase/source-reel.md) demonstrates the React components.
+
+## Create a video project from this checkout
+
+Build the current source and install its tarball in a fresh starter. The first install needs network access. The build stages the bundled fonts from the locked dependencies.
 
 ```bash
 git clone https://github.com/SohailKhan0525/demotion.git
 cd demotion
 npm ci
-npm run studio:showcase
-```
-
-Select **Showcase** in Remotion Studio and drag the playhead to inspect a scene.
-The [film guide](docs/showcase/README.md) identifies the original composition, example or component behind each shot. Node 22 and 24 are tested in CI. Setup requires network access for
-dependencies and a Chromium download on first use. Fonts are bundled.
-
-## Create a video project from this checkout
-
-From the cloned `demotion` directory, build and pack the current source. Install
-that tarball into the generated starter so your project uses this MIT revision.
-The previously published npm package `@demotion/cli@0.3.0` carries its original license.
-
-```bash
 npm run build
 TARBALL=$(npm pack --silent)
 node bin/demotion.js init ../my-video
@@ -94,10 +80,6 @@ export const MyVideo = () => (
 ```
 <!-- /starter-example -->
 
-![A frame rendered from the starter example](https://raw.githubusercontent.com/SohailKhan0525/demotion/main/docs/assets/starter-preview.png)
-
-A frame rendered from the starter above.
-
 Change the text and colors here. Change the composition settings in
 `src/Root.tsx` for a different duration, frame rate or canvas size. Keep the scene
 lengths and composition duration consistent. `ensureFontsLoaded()` is already
@@ -132,10 +114,6 @@ clock and support deterministic seeking.
 The 0.2.0 release also fixed project creation in directories containing spaces,
 punctuation or Unicode, and added safely quoted terminal instructions.
 
-![Data story rendered from the complete source example](https://raw.githubusercontent.com/SohailKhan0525/demotion/main/docs/assets/data-story-preview.png)
-
-A frame from the complete example; values are demonstration data.
-
 The [second launch film](https://github.com/SohailKhan0525/demotion/releases/tag/launch-v2)
 shows these components; “V2” is the film edition, not an npm 2.0 release.
 The archived [Ideas deserve motion promo](docs/promo/README.md) gives each
@@ -144,14 +122,14 @@ that works with the published package.
 
 ## Components and timing
 
-For an existing Remotion project, install the release with `npm install @demotion/cli@0.5.1`, or install your local tarball to test changes.
+For an existing Remotion project, install the release with `npm install @demotion/cli@0.6.0`, or install your local tarball to test changes.
 
 Import from `@demotion/cli`:
 
 | Export | Use |
 | --- | --- |
 | `TitleCard`, `highlight` | Starter titles and highlighted text |
-| `createBeatClock`, `spring`, `outExpo` | Beat timing and easing |
+| `createBeatClock`, `spring`, `outExpo`, `minimumJerk` | Beat timing and easing |
 | `MotionProject`, `Shot`, `useShot` | Scenes with camera motion, wipes, grain and render-time motion blur |
 | `KineticHeadline`, `WideStack` | Animated letters and variable-width type |
 | `Terminal`, `CodePanel` | Timed typing and source-code reveals |
@@ -243,7 +221,7 @@ your render, include the composition, frame number, and what you expected to see
 
 ## Development
 
-Follow the [quick start](#quick-start) to open the repository in Studio.
+Run `npm ci` and `npm run dev` in the checkout to open Studio. For the long toolkit film, use `npm run studio:showcase` to prepare the inserts first.
 Select **Showcase**, **UpdateFilm**, **PromoLaunch**, **LaunchV2**, **Launch**, **Lab**, or **UI**
 in Studio. Generated media stays in ignored `out/`; the source remains available
 to regenerate each film.
@@ -254,7 +232,7 @@ npm run build
 npm test
 ```
 
-Render and check the toolkit showcase with FFmpeg, ffprobe and Chromium installed:
+Render and check the 12-second showcase with FFmpeg and ffprobe installed.
 
 ```bash
 npm run render:showcase

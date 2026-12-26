@@ -61,7 +61,7 @@
   },
   "config": {
     "remotionVersion": "4.0.528",
-    "showcaseTag": "v0.5.0"
+    "showcaseTag": "v0.6.0"
   },
   "scripts": {
     "dev": "remotion studio src/index.ts",
@@ -92,9 +92,12 @@
     "render:canvas": "npm run build && node scripts/canvas-film/render.mjs",
     "check:canvas": "node scripts/canvas-film/check.mjs",
     "studio:showcase": "npm run build && node scripts/showcase/render.mjs --prepare && remotion studio src/index.ts",
-    "qa:showcase": "npm run build && node scripts/showcase/render.mjs --stills",
-    "render:showcase": "npm run build && node scripts/showcase/render.mjs",
-    "check:showcase": "node scripts/showcase/check.mjs"
+    "qa:showcase": "npm run build && node scripts/reel/render.mjs --stills",
+    "render:showcase": "npm run build && node scripts/reel/render.mjs",
+    "check:showcase": "node scripts/reel/check.mjs",
+    "qa:source-reel": "npm run build && node scripts/showcase/render.mjs --stills",
+    "render:source-reel": "npm run build && node scripts/showcase/render.mjs",
+    "check:source-reel": "node scripts/showcase/check.mjs"
   },
   "keywords": [
     "remotion",

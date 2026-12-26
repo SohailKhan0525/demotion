@@ -15,9 +15,13 @@ The CLI executable remains demotion. Generated projects depend on and import
 optional /three exports. Verify publication against the public registry; a
 successful dry run or source push alone does not publish a package.
 
+## Product demo and npm 0.6.0
+
+The [launch film guide](showcase/README.md) covers the offline editor, original score, source scenes and full-quality render. The release uses the existing showcase job for the 12-second cut. The GitHub release also includes the HTML built by `npm run build`. The build stages fonts from Fontsource and includes the existing licenses. Keep generated fonts and media out of Git.
+
 ## Toolkit showcase and npm 0.5.0
 
-`demotion showcase` prints the film and chapter links. The [showcase guide](showcase/README.md) maps the edit to its source. The accompanying [inventory](showcase/inventory.md) records the repository snapshot used to plan it.
+The [0.5.0 showcase guide](showcase/source-reel.md) maps the edit to its source. The accompanying [inventory](showcase/inventory.md) records the repository snapshot used to plan it.
 
 ## Canvas launch and npm 0.4.0
 

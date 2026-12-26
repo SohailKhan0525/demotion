@@ -1,7 +1,8 @@
-// Builds dist/ : two ESM bundles (webpack-safe, no extensionless imports) + .d.ts files.
+// Build the ESM entry points, declarations and standalone launch editor.
 import { build } from "esbuild";
 import { execSync } from "node:child_process";
 import fs from "node:fs";
+import "./fonts.mjs";
 
 fs.rmSync("dist", { recursive: true, force: true });
 const common = {
@@ -39,4 +40,5 @@ await build({
   outfile: "dist/audio.js",
 });
 execSync("npx tsc -p tsconfig.build.json", { stdio: "inherit" });
-console.log("built dist/index.js, dist/three.js, dist/audio.js and dist/types/");
+await import("./reel/build.mjs");
+console.log("built dist/index.js, dist/three.js, dist/audio.js, dist/types/ and dist/launch.html");

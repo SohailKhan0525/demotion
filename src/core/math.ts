@@ -13,6 +13,8 @@ export const prog = (frame: number, start: number, dur: number) => clamp01((fram
 export type Ease = (t: number) => number;
 
 export const linear: Ease = (t) => t;
+/** Minimum-jerk easing on [0,1], with zero velocity and acceleration at both ends. */
+export const minimumJerk: Ease = t => t ** 3 * (10 - 15 * t + 6 * t * t);
 export const outQuad: Ease = (t) => 1 - (1 - t) * (1 - t);
 export const outCubic: Ease = (t) => 1 - Math.pow(1 - t, 3);
 export const inCubic: Ease = (t) => t * t * t;

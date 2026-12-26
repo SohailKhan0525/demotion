@@ -9,8 +9,10 @@ npm ci
 npm run lint && npm run build && npm test
 ```
 
+For the [12-second product demo](showcase/README.md), run `npm run build` and open `dist/launch.html`. Use `npm run render:showcase` and `npm run check:showcase` for the 60 fps MP4.
+
 `npm run dev` builds the toolkit, generates the four film soundtracks and opens
-Remotion Studio. Select `Showcase` for the [toolkit film and scene sources](showcase/README.md), `UpdateFilm` for the illustration tools, `PromoLaunch`
+Remotion Studio. Use `npm run studio:showcase` to prepare the older [Showcase](showcase/source-reel.md) inserts. Select `Showcase` for the long tour, `UpdateFilm` for the illustration tools, `PromoLaunch`
 for the typography and product demo, or `LaunchV2` for data stories and captions.
 `Launch` is the original 52-beat film. `Lab` and `UI` contain shorter studies.
 

@@ -13,7 +13,7 @@ import { checkPromoMedia } from "../promo-media.mjs";
 process.chdir(fileURLToPath(new URL("../../", import.meta.url)));
 const mode = process.argv[2] || "--render";
 if (process.argv.length > 3 || !["--prepare", "--render", "--stills"].includes(mode)) throw new Error("Usage: node scripts/showcase/render.mjs [--prepare|--stills]");
-const out = path.resolve("out/showcase");
+const out = path.resolve("out/source-reel");
 fs.mkdirSync(out, { recursive: true });
 const temp = fs.mkdtempSync(path.join(out, ".showcase-"));
 const config = { chromiumOptions: { gl: "swangle" }, browserExecutable: process.env.DEMOTION_BROWSER || null };

@@ -13,6 +13,7 @@ Motion graphics, written in code.
 
 Usage:
   npx ${pkg.name} init <folder>    create a new video project in <folder>
+  npx ${pkg.name} launch [file.html] copy the editable, offline launch film
   npx ${pkg.name} demo [file.html] copy the editable, offline Canvas launch demo
   npx ${pkg.name} showcase         print links to the toolkit film, guide and tagged source
   npx ${pkg.name} --help           show this help
@@ -73,8 +74,11 @@ ${repo}/blob/${tag}/docs/showcase/README.md
 Download the editable source
 ${repo}/archive/refs/tags/${tag}.zip`);
   }
-} else if (cmd === "demo") {
-  const usage = `Usage: npx ${pkg.name} demo [file.html]
+} else if (cmd === "demo" || cmd === "launch") {
+  const launch = cmd === "launch";
+  const usage = launch ? `Usage: npx ${pkg.name} launch [file.html]
+Copies the editable launch film. The default filename is launch.html.`
+    : `Usage: npx ${pkg.name} demo [file.html]
 Copies the offline title editor. The default filename is canvas-launch.html.`;
   if (args.length === 1 && ["--help", "-h"].includes(args[0])) {
     console.log(usage);
@@ -85,9 +89,10 @@ Copies the offline title editor. The default filename is canvas-launch.html.`;
     console.error(usage);
     process.exit(1);
   }
-  const target = files[0] ?? "canvas-launch.html";
+  const filename = launch ? "launch.html" : "canvas-launch.html";
+  const target = files[0] ?? filename;
   try {
-    fs.copyFileSync(path.join(pkgRoot, "examples", "canvas-launch.html"), target, fs.constants.COPYFILE_EXCL);
+    fs.copyFileSync(path.join(pkgRoot, launch ? "dist" : "examples", filename), target, fs.constants.COPYFILE_EXCL);
   } catch (error) {
     console.error(error.code === "EEXIST" ? `${target} already exists. Choose a new filename.` : error.message);
     process.exit(1);

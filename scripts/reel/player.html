@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launch · Demotion</title>
+<script id="project">
+// Edit these values directly or open this file in a browser.
+const project = {
+  brand: "Forma",
+  title: "In full color.",
+  accent: "Orange"
+};
+</script>
+<style>
+  :root {
+    --ink: #0D0E12; --chalk: #F2F0EA; --spark: #FF4B1F; --field: #2B3CFF; --lime: #D4FF3A;
+    --line: #F2F0EA26; --soft: #F2F0EAA8; --mono: "JetBrains Mono", monospace;
+    color-scheme: dark; font: 15px Archivo, system-ui, sans-serif; color: var(--chalk); background: var(--ink);
+  }
+  * {box-sizing: border-box}
+  body {width: min(1540px, 92%); margin: auto}
+  header, .row, button, #transport {display: flex; align-items: center; gap: 10px}
+  header {justify-content: space-between; padding: 24px 0; border-bottom: 1px solid var(--line)}
+  .logo {font-size: 26px; font-weight: 680; letter-spacing: -.055em}
+  .logo svg {width: 30px; height: 30px; color: var(--spark)}
+  .file {font: 13px var(--mono); color: var(--soft); margin-left: 10px; padding-left: 18px; border-left: 1px solid var(--line)}
+  main {display: grid; grid-template-columns: minmax(0, 1fr) clamp(264px, 23vw, 312px); gap: clamp(24px, 3vw, 52px); margin: 36px 0}
+  canvas {display: block; width: 100%; aspect-ratio: 16/9; border-radius: 10px; outline: 1px solid var(--line)}
+  fieldset {min-width: 0; padding: 0; margin: 0; border: 0}
+  button, input {color: inherit; font: inherit; margin: 0}
+  button, input[type=text] {border: 1px solid var(--line); border-radius: 8px; background: #F2F0EA08; padding: 0 14px; height: 42px}
+  button {cursor: pointer; font-size: 14px; font-weight: 550; justify-content: center}
+  button:hover:enabled {background: #F2F0EA17}
+  button:disabled, fieldset:disabled {opacity: .55; cursor: default}
+  :focus-visible, .swatches label:focus-within {outline: 2px solid var(--chalk); outline-offset: 3px}
+  svg {width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round}
+  #export {background: var(--spark); color: var(--ink); font-weight: 650; border-color: transparent}
+  #export:enabled:hover {background: color-mix(in srgb, var(--spark), var(--chalk) 20%)}
+  .plain {background: none; border: 0; color: var(--soft); padding: 0 8px}
+  #transport {margin-top: 14px}
+  #play {border-radius: 50%; height: 40px; width: 40px; flex: none; padding: 0; background: var(--chalk); color: var(--ink)}
+  #play:hover {opacity: .85}
+  #play svg {fill: currentColor; stroke: none}
+  #play[aria-label="Play"] .pause, #play[aria-label="Pause"] .start {display: none}
+  #sound[aria-pressed="true"] .mute, #sound[aria-pressed="false"] .waves {display: none}
+  #seek {width: 100%; min-width: 40px; cursor: pointer; accent-color: var(--spark)}
+  #time {font: 12px var(--mono); white-space: nowrap; margin-left: 6px}
+  .settings {justify-content: space-between; margin: -6px 0 22px}
+  h1 {font-size: 22px; letter-spacing: -.04em; font-weight: 570; margin: 0}
+  label, legend {display: block; padding: 0; font-size: 14px; color: var(--soft)}
+  input[type=text] {width: 100%; display: block; font-size: 16px; color: var(--chalk); margin: 9px 0 22px; height: 46px}
+  .swatches {margin: 10px 0 28px; gap: 6px}
+  .swatches label {display: flex; align-items: center; justify-content: center; gap: 7px; flex: 1; font-size: 13px;
+    cursor: pointer; height: 42px; border-radius: 8px; border: 1px solid var(--line)}
+  .swatches label:has(:checked) {color: var(--chalk); border-color: var(--chalk); background: #F2F0EA0A}
+  input[type=radio] {appearance: none; cursor: pointer; width: 15px; height: 15px; border-radius: 50%; background: var(--color); outline: none}
+  #save {width: 100%}
+  #message {color: var(--soft); font-size: 14px; line-height: 1.45}
+  a {color: var(--chalk); text-underline-offset: 3px}
+  @media (min-width: 851px) and (max-height: 760px) {
+    header {padding: 14px 0}
+    main {margin: 18px 0}
+  }
+  @media (max-width: 850px) {
+    main {grid-template-columns: 1fr; margin-top: 20px}
+    header {padding: 16px 0}
+    .file {display: none}
+    .settings {margin-bottom: 12px}
+    #transport {gap: 4px}
+  }
+  @media (max-width: 520px) {
+    .logo {font-size: 22px; gap: 5px}
+    .logo svg {width: 24px}
+    #actions button {font-size: 13px; padding: 0 8px; height: 38px}
+    #actions svg {display: none}
+    #actions {gap: 6px}
+    #time {font-size: 11px}
+  }
+  @media (max-width: 365px) {.logo span {display: none}}
+</style>
+<style>/* typefaces */</style>
+</head>
+<body>
+<header>
+  <div class="row logo">
+    <svg aria-hidden="true" viewBox="0 0 30 30" style="stroke-width:3"><path d="M3 27V3h10a12 12 0 0 1 0 24H9V9h4a6 6 0 0 1 0 12"/></svg>
+    <span>demotion</span><span class="file">launch.html</span>
+  </div>
+  <div class="row" id="actions">
+    <button id="png" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.5"/><path d="m4 18 5-4 3 2 5-5 4 4"/></svg>Save frame</button>
+    <button id="export" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Export clip</span></button>
+  </div>
+</header>
+<main>
+  <section aria-label="Launch film">
+    <canvas id="screen" width="1280" height="720" aria-label="Launch film preview"></canvas>
+    <fieldset id="transport" disabled>
+      <button id="play" aria-label="Play" title="Play">
+        <svg aria-hidden="true" viewBox="0 0 18 18"><path class="start" d="M4 1.5 17 9 4 16.5Z"/><path class="pause" d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg>
+      </button>
+      <button id="restart" class="plain" aria-label="Restart" title="Restart"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 1 7"/></svg></button>
+      <button id="sound" class="plain" aria-label="Sound" aria-pressed="true" title="Mute">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="waves" d="M16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/><path class="mute" d="m16 9 6 6m0-6-6 6"/>
+        </svg>
+      </button>
+      <input id="seek" type="range" min="0" max="719" value="310" aria-label="Seek by frame">
+      <span id="time"></span>
+    </fieldset>
+  </section>
+  <section aria-label="Launch settings">
+    <fieldset id="editor" disabled>
+      <div class="row settings">
+        <h1>Project</h1>
+        <button id="reset" class="plain">Reset</button>
+      </div>
+      <label>Brand<input id="brand" type="text" maxlength="14" autocomplete="off"></label>
+      <label>Title<input id="title" type="text" maxlength="32" autocomplete="off"></label>
+      <fieldset>
+        <legend>Accent</legend>
+        <div class="row swatches">
+          <label><input type="radio" name="accent" value="Orange" style="--color:var(--spark)">Orange</label>
+          <label><input type="radio" name="accent" value="Blue" style="--color:var(--field)">Blue</label>
+          <label><input type="radio" name="accent" value="Lime" style="--color:var(--lime)">Lime</label>
+        </div>
+      </fieldset>
+      <button id="save"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6M9 16h4"/></svg>Save project as HTML</button>
+    </fieldset>
+    <p id="message" role="status">Loading preview…</p>
+    <a id="download" hidden>Download clip</a>
+    <noscript>Enable JavaScript to run the offline editor.</noscript>
+  </section>
+</main>
+<script id="renderer">/* renderer */</script>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const canvas = el("screen"), context = canvas.getContext("2d"), seek = el("seek");
+const brand = el("brand"), title = el("title"), options = [...document.getElementsByName("accent")];
+const play = el("play"), record = el("export"), message = el("message"), download = el("download");
+const frames = Number(seek.max) + 1, fps = 60, poster = 310;
+const makeCanvas = (width, height) => Object.assign(document.createElement("canvas"), {width, height});
+const sound = el("sound");
+const canPlayAudio = typeof AudioContext === "function" && typeof Worker === "function";
+const supported = types => typeof MediaRecorder === "function" && canvas.captureStream && MediaRecorder.isTypeSupported
+  && types.find(type => MediaRecorder.isTypeSupported(type));
+const silentFormat = supported(["video/webm;codecs=vp8", "video/webm", "video/mp4"]);
+const stereoFormat = canPlayAudio && AudioContext.prototype.createMediaStreamDestination
+  && supported(["video/webm;codecs=vp8,opus", "video/webm;codecs=vp9,opus", "video/mp4;codecs=avc1.42E01E,mp4a.40.2"]);
+let draw, source, animation, cancelRecording, audio, voice, score;
+let firstPlay = true, useSound = canPlayAudio, session = 0;
+
+function hint() {
+  if (!silentFormat) return "Clip recording is unavailable in this browser. You can still save a frame or project.";
+  if (!canPlayAudio) return "Sound is unavailable in this browser. Exports will be silent.";
+  if (!stereoFormat) return "This browser can only record silent clips.";
+  return useSound ? "Clip export records 12 seconds with sound. Mute for a silent clip." : "Sound is off for preview and export.";
+}
+function setSound(enabled) {
+  useSound = enabled;
+  sound.disabled = !canPlayAudio;
+  sound.setAttribute("aria-pressed", String(enabled));
+  sound.title = !canPlayAudio ? "Sound unavailable" : enabled ? "Mute" : "Unmute";
+}
+
+// Synthesize off the UI thread. Only a change in the number of typed characters
+// changes the score. The buffer stays in memory and is never saved into the HTML.
+function scoreFor(values) {
+  const count = Array.from(values.title).length;
+  if (score?.count !== count) {
+    const code = el("renderer").textContent + `
+      onmessage = event => {
+        const {left, right, sampleRate} = Demotion.renderScore(event.data);
+        postMessage({left, right, sampleRate}, [left.buffer, right.buffer]);
+      };`;
+    const url = URL.createObjectURL(new Blob([code], {type: "text/javascript"}));
+    let worker;
+    const result = new Promise((resolve, reject) => {
+      worker = new Worker(url);
+      worker.onmessage = event => resolve(event.data);
+      worker.onerror = reject;
+      worker.postMessage(values);
+    }).finally(() => { worker?.terminate(); URL.revokeObjectURL(url); });
+    score = {count, result};
+  }
+  return score.result;
+}
+async function prepareSound() {
+  message.textContent = "Preparing sound…";
+  audio ??= new AudioContext();
+  const [, {left, right, sampleRate}] = await Promise.all([audio.resume(), scoreFor(settings())]);
+  const buffer = audio.createBuffer(2, left.length, sampleRate);
+  buffer.copyToChannel(left, 0);
+  buffer.copyToChannel(right, 1);
+  return buffer;
+}
+
+function settings() {
+  return {
+    brand: brand.value.trim() || "Untitled",
+    title: title.value.trim() || "Untitled",
+    accent: options.find(option => option.checked).value
+  };
+}
+function show(frame) {
+  seek.value = frame;
+  const seconds = frame === frames - 1 ? frames / fps : frame / fps;
+  el("time").textContent = seconds.toFixed(2) + " / 12.00 s";
+  seek.setAttribute("aria-valuetext", "Frame " + frame + ", " + seconds.toFixed(2) + " seconds");
+  draw(context, frame, settings());
+}
+function pause() {
+  session++;
+  cancelAnimationFrame(animation);
+  animation = null;
+  if (voice) { voice.stop(); voice.disconnect(); voice = null; }
+  if (message.textContent === "Preparing sound…") message.textContent = hint();
+  play.title = "Play";
+  play.setAttribute("aria-label", "Play");
+}
+// Use the same clock for preview and capture. A slow frame must never delay the score.
+function animate(frame, buffer, destination, done) {
+  const now = buffer ? () => audio.currentTime : () => performance.now() / 1000;
+  if (buffer) {
+    voice = audio.createBufferSource();
+    voice.buffer = buffer;
+    voice.connect(audio.destination);
+    if (destination) voice.connect(destination);
+    voice.start(0, frame / fps);
+  }
+  const begin = now();
+  function tick() {
+    const next = frame + Math.floor((now() - begin) * fps);
+    if (next >= Number(seek.value) + (cancelRecording ? 2 : 1)) show(Math.min(next, frames - 1));
+    if (next < frames) animation = requestAnimationFrame(tick);
+    else done();
+  }
+  animation = requestAnimationFrame(tick);
+}
+async function start(frame) {
+  pause();
+  const current = session;
+  firstPlay = false;
+  play.title = "Pause";
+  play.setAttribute("aria-label", "Pause");
+  show(frame);
+  let buffer;
+  if (useSound) {
+    try {
+      buffer = await prepareSound();
+      if (current !== session) return;
+      message.textContent = hint();
+    } catch {
+      if (current !== session) return;
+      setSound(false);
+      message.textContent = "Sound unavailable. Playing silently.";
+    }
+  }
+  animate(frame, buffer, null, pause);
+}
+function reset() {
+  pause();
+  removeClip();
+  firstPlay = true;
+  brand.value = String(project.brand).slice(0, brand.maxLength);
+  title.value = String(project.title).slice(0, title.maxLength);
+  (options.find(option => option.value === project.accent) || options[0]).checked = true;
+  show(poster);
+}
+play.onclick = () => {
+  if (play.title === "Pause") pause();
+  else start(firstPlay || seek.value === seek.max ? 0 : Number(seek.value));
+};
+sound.onclick = () => {
+  setSound(!useSound);
+  removeClip();
+  if (play.title === "Pause") start(Number(seek.value));
+};
+el("restart").onclick = () => start(0);
+seek.oninput = () => { pause(); firstPlay = false; show(Number(seek.value)); };
+el("reset").onclick = reset;
+el("editor").oninput = () => {
+  pause();
+  removeClip();
+  if (seek.value === seek.max) firstPlay = true;
+  show(firstPlay ? poster : Number(seek.value));
+};
+
+function save(blob, name) {
+  if (!blob) { message.textContent = "Could not encode the frame."; return; }
+  const a = document.createElement("a");
+  a.download = name;
+  a.href = URL.createObjectURL(blob);
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+}
+el("png").onclick = () => {
+  pause();
+  const frame = Number(seek.value);
+  const still = makeCanvas(1920, 1080);
+  draw(still.getContext("2d"), frame, settings(), true);
+  still.toBlob(blob => save(blob, "launch-" + frame + ".png"));
+};
+el("save").onclick = () => {
+  // Serialize values as string literals, never as executable input or HTML.
+  const literal = value => JSON.stringify(value).replaceAll("<", "\\u003c");
+  const fields = Object.entries(settings()).map(([key, value]) => "  " + key + ": " + literal(value));
+  const code = "const project = {\n" + fields.join(",\n") + "\n};";
+  const html = source.replace(el("project").textContent, () => "\n" + code + "\n");
+  save(new Blob([html], {type: "text/html;charset=utf-8"}), "launch.html");
+};
+
+function lock(locked) {
+  el("transport").disabled = el("editor").disabled = el("png").disabled = locked;
+  record.disabled = !silentFormat;
+  record.querySelector("span").textContent = locked ? "Cancel export" : "Export clip";
+}
+function removeClip() {
+  if (download.hasAttribute("href")) URL.revokeObjectURL(download.href);
+  download.removeAttribute("href");
+  download.hidden = true;
+  message.textContent = hint();
+}
+record.onclick = async () => {
+  if (cancelRecording) { cancelRecording("Export canceled."); return; }
+  removeClip();
+  pause();
+  const previous = Number(seek.value);
+  const chunks = [];
+  let stream, recorder, timer, finished = false, closed = false;
+  function close(status) {
+    if (closed) return;
+    closed = true;
+    clearTimeout(timer);
+    pause();
+    if (recorder && recorder.state !== "inactive") recorder.stop();
+    stream?.getTracks().forEach(track => track.stop());
+    cancelRecording = null;
+    lock(false);
+    message.textContent = status;
+    show(previous);
+  }
+  try {
+    lock(true);
+    cancelRecording = close;
+    const buffer = useSound && stereoFormat ? await prepareSound() : null;
+    if (closed) return;
+    const format = buffer ? stereoFormat : silentFormat;
+    show(0);
+    stream = canvas.captureStream(30);
+    const destination = buffer ? audio.createMediaStreamDestination() : null;
+    if (destination) stream.addTrack(destination.stream.getAudioTracks()[0]);
+    recorder = new MediaRecorder(stream, {mimeType: format, videoBitsPerSecond: 6000000});
+    recorder.ondataavailable = event => { if (event.data.size) chunks.push(event.data); };
+    recorder.onerror = () => close("Encoding failed. Try muting the clip or using another browser.");
+    recorder.onstop = () => {
+      if (closed) return;
+      if (!finished || !chunks.length) { close("The recording ended early. Please retry."); return; }
+      const type = recorder.mimeType || chunks[0].type || format;
+      download.href = URL.createObjectURL(new Blob(chunks, {type}));
+      download.download = "launch." + (type.includes("mp4") ? "mp4" : "webm");
+      download.hidden = false;
+      download.click();
+      close(buffer ? "Your clip with sound is ready." : "Your silent clip is ready.");
+    };
+    message.textContent = (buffer ? "Recording with sound. " : "Recording silently. ") + "Keep this tab visible for 12 seconds.";
+    recorder.start();
+    animate(0, buffer, destination, () => {
+      finished = true;
+      timer = setTimeout(() => recorder.stop(), 40);
+    });
+  } catch {
+    close(useSound ? "Recording failed. Mute to try a silent clip." : "Recording failed. Try another browser or save a frame.");
+  }
+};
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) { pause(); cancelRecording?.("Export canceled because the tab was hidden."); }
+});
+window.addEventListener("pagehide", () => {
+  pause(); cancelRecording?.("Export canceled."); removeClip();
+  audio?.close(); audio = null;
+});
+document.addEventListener("DOMContentLoaded", async () => {
+  source = "<!doctype html>\n" + document.documentElement.outerHTML;
+  try {
+    await Promise.all(["Archivo", "JetBrains Mono", "Abril Fatface"].map(family => document.fonts.load('16px "' + family + '"')));
+    draw = Demotion.createFilm(makeCanvas);
+    setSound(useSound);
+    reset();
+    lock(false);
+    if (useSound) scoreFor(settings()).catch(() => { score = null; });
+  } catch (error) {
+    message.textContent = "Could not load the film. Check your project values and open the complete HTML file.";
+    console.error(error);
+  }
+});
+</script>
+<!-- licenses -->
+</body>
+</html>
