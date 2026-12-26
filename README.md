@@ -1,15 +1,16 @@
 # Demotion
 
-Turn a product name and headline into a 12-second launch video. Choose an app or a speaker, edit it offline, then export an MP4 with sound. Every shot is drawn in code.
+Create product videos in code. Customize a 12-second demo offline, or build a film around your own product with React and an [AI coding agent](#make-a-video-with-an-ai-agent). Every shot is drawn in code.
 
-[**Download the editor**](https://github.com/SohailKhan0525/demotion/releases/download/v0.7.0/launch.html) · [Watch the film](https://github.com/SohailKhan0525/demotion/releases/download/v0.7.0/demotion-showcase.mp4) · [npm](https://www.npmjs.com/package/@demotion/cli) · [MIT license](LICENSE) · [Contribute](CONTRIBUTING.md)
+[**Download the editor**](https://github.com/SohailKhan0525/demotion/releases/download/v0.8.0/launch.html) · [Watch the film](https://github.com/SohailKhan0525/demotion/releases/download/v0.8.0/demotion-showcase.mp4) · [npm](https://www.npmjs.com/package/@demotion/cli) · [MIT license](LICENSE) · [Contribute](https://github.com/SohailKhan0525/demotion/blob/main/CONTRIBUTING.md)
 
-[![An orange focus timer starts a session, then blue posters zoom in on a speaker. Watch the full Demotion film.](https://github.com/SohailKhan0525/demotion/releases/download/v0.7.0/preview.gif)](https://github.com/SohailKhan0525/demotion/releases/download/v0.7.0/demotion-showcase.mp4)
+[![An orange focus timer starts a session, then blue posters zoom in on a speaker. Watch the full Demotion film.](https://github.com/SohailKhan0525/demotion/releases/download/v0.8.0/preview.gif)](https://github.com/SohailKhan0525/demotion/releases/download/v0.8.0/demotion-showcase.mp4)
 
 ## Make your first video
 
 Open the downloaded `launch.html` in your browser. Change the brand, switch between **App** and **Speaker**, and select **Use my branding throughout** to replace the code intro and Demotion credits. Press **Play** to watch from the start. No account, uploads or installation required.
 
+- **Save AI brief** downloads your current settings and a short set of creative questions as `VIDEO-BRIEF.md`. Use it to start a custom film.
 - **Save project as HTML** keeps an editable copy with your settings, fonts and sound generator.
 - **Export clip** records a 720p preview on supported browsers. Keep the tab visible during recording.
 - **Save frame** downloads the current frame as a 1920 × 1080 PNG.
@@ -19,20 +20,55 @@ Open the downloaded `launch.html` in your browser. Change the brand, switch betw
 With Node.js 22.14+ and npm, create a branded project in an empty directory. Skip the first command if you already saved your own HTML. Use your file's name in the second command.
 
 ```sh
-npx --yes @demotion/cli@0.7.0 launch orbit.html --template speaker --brand Orbit --title "Press play." --accent blue --ending brand
-npx --yes @demotion/cli@0.7.0 render orbit.html orbit.mp4
+npx --yes @demotion/cli@0.8.0 launch orbit.html --template speaker --brand Orbit --title "Press play." --accent blue --ending brand
+npx --yes @demotion/cli@0.8.0 render orbit.html orbit.mp4
 ```
 
 The second command needs FFmpeg with libx264 and ffprobe on your PATH. It writes a **1080p, 60 fps MP4** with stereo audio and six chapters. Both commands protect existing files. To start from the app demo, run `npx @demotion/cli launch`.
 
 [All options and shortcuts](docs/showcase/README.md) · [How the shots work](docs/showcase/README.md#follow-a-frame-back-to-its-source) · [Report a problem](https://github.com/SohailKhan0525/demotion/issues/new/choose)
 
+## Make a video with an AI agent
+
+Use the [React starter](#build-a-custom-video-with-react) for a custom product, story or art style. Open the new folder in your coding assistant. It includes a [creator guide](template/AGENTS.md), an editable [video brief](template/VIDEO-BRIEF.md), a `CLAUDE.md` import and GitHub Copilot instructions. If your tool needs explicit context, attach the guide and brief.
+
+Give the agent one real interaction, who it helps and what to avoid repeating. For example, two films about the same editing tool could start here.
+
+| Audience | Direction to give the agent |
+| --- | --- |
+| Podcast editor on a phone | Follow a thumb trimming a long pause. Keep the waveform under the playhead and let the gap close in one vertical shot. Make it legible on mute. |
+| Sound engineer at a desk | Open on the splice at sample level. Replay the same edit before and after with an approved recording, then pull back to the full timeline. |
+
+**Try this prompt** after filling in the brief.
+
+> Read AGENTS.md and VIDEO-BRIEF.md. Find the interaction in my source and consider two different ways to film it. Choose the one that makes the result clearest for my audience. Make it recognizable with the logo hidden. Build the video, inspect the rendered frames and refine the weakest moment. Tell me what you checked.
+
+### Add the guide to an existing project
+
+From the project folder, run one of these commands.
+
+```sh
+npx --yes @demotion/cli@0.8.0 agents            # print the guide
+npx --yes @demotion/cli@0.8.0 agents --brief    # print the blank brief
+npx --yes @demotion/cli@0.8.0 agents --install  # add both files here
+```
+
+Existing files stay intact. If you already have your own `AGENTS.md`, the installer uses `DEMOTION.md`. Point your agent at that file and `VIDEO-BRIEF.md`. If both guide names are in use, print the guide and merge the parts you want. Installing the npm dependency alone leaves your project instructions untouched.
+
+### Review a render locally
+
+```sh
+npx --yes @demotion/cli@0.8.0 review orbit.mp4 orbit-review.jpg
+```
+
+Open the JPEG to compare up to 12 labeled frames, including the first and last. Then play the MP4 to judge pace and sound. The command uses local FFmpeg and ffprobe, and preserves existing sheets. The editor and CLI work without an AI account and send no brief or video to a model.
+
 ## Build a custom video with React
 
 Use the React toolkit for your own scenes, SVG animation, charts, captions and beat-synced transitions. The starter opens in Remotion Studio.
 
 ```sh
-npx --yes @demotion/cli@0.7.0 init my-video
+npx --yes @demotion/cli@0.8.0 init my-video
 cd my-video
 npm install
 npm start
@@ -125,13 +161,13 @@ punctuation or Unicode, and added safely quoted terminal instructions.
 
 The [second launch film](https://github.com/SohailKhan0525/demotion/releases/tag/launch-v2)
 shows these components; “V2” is the film edition, not an npm 2.0 release.
-The archived [Ideas deserve motion promo](docs/promo/README.md) gives each
+The archived [Ideas deserve motion promo](https://github.com/SohailKhan0525/demotion/blob/main/docs/promo/README.md) gives each
 demonstration more time and includes a [complete typography example](examples/promo-scene.tsx)
 that works with the published package.
 
 ## Components and timing
 
-For an existing Remotion project, install the release with `npm install @demotion/cli@0.7.0`, or install your local tarball to test changes.
+For an existing Remotion project, install the release with `npm install @demotion/cli@0.8.0`, or install your local tarball to test changes.
 
 Import from `@demotion/cli`:
 
@@ -226,7 +262,7 @@ See [third-party notices](THIRD_PARTY_NOTICES.md) for details.
 
 Pull requests, examples, and bug reports are welcome. If a preview differs from
 your render, include the composition, frame number, and what you expected to see.
-[Contributing guide](CONTRIBUTING.md) · [Report a problem](https://github.com/SohailKhan0525/demotion/issues/new/choose) · [Optional project donations](https://ko-fi.com/qofenoai)
+[Contributing guide](https://github.com/SohailKhan0525/demotion/blob/main/CONTRIBUTING.md) · [Report a problem](https://github.com/SohailKhan0525/demotion/issues/new/choose) · [Optional project donations](https://ko-fi.com/qofenoai)
 
 ## Development
 
@@ -248,8 +284,8 @@ npm run render:showcase
 npm run check:showcase
 ```
 
-[Launch a project on GitHub](docs/product-launch.md) · [Data film](docs/launch-v2/README.md) · [Ideas deserve motion](docs/promo/README.md) · [Illustration film](docs/update-film/README.md) · [Canvas film](docs/canvas-film/README.md)
+[Launch a project on GitHub](docs/product-launch.md) · [Data film](https://github.com/SohailKhan0525/demotion/blob/main/docs/launch-v2/README.md) · [Ideas deserve motion](https://github.com/SohailKhan0525/demotion/blob/main/docs/promo/README.md) · [Illustration film](https://github.com/SohailKhan0525/demotion/blob/main/docs/update-film/README.md) · [Canvas film](docs/canvas-film/README.md)
 
-See [development notes](docs/DEVELOPMENT.md) for source rendering and verification,
-and [release instructions](docs/PUBLISHING.md) for publishing. npm releases are
+See [development notes](https://github.com/SohailKhan0525/demotion/blob/main/docs/DEVELOPMENT.md) for source rendering and verification,
+and [release instructions](https://github.com/SohailKhan0525/demotion/blob/main/docs/PUBLISHING.md) for publishing. npm releases are
 public, use the organization package `@demotion/cli`, and have provenance disabled.

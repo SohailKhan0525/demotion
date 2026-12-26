@@ -15,6 +15,10 @@ The CLI executable remains demotion. Generated projects depend on and import
 optional /three exports. Verify publication against the public registry; a
 successful dry run or source push alone does not publish a package.
 
+## Creative guidance and frame review, npm 0.8.0
+
+Keep the [creator guide](../template/AGENTS.md) and [brief](../template/VIDEO-BRIEF.md) in the starter. The CLI reads those same files for `agents`, and the offline editor embeds the brief at build time. Test both a clean `init` and `agents --install` in a project with existing instructions. The `review` command needs FFmpeg and ffprobe. Validate a packed install before releasing.
+
 ## App and speaker demos, npm 0.7.0
 
 See the [launch guide](showcase/README.md) for the App and Speaker templates, branded cuts and CLI MP4 exports. The Node renderer and offline editor share one film. The CLI reads five literal settings and also accepts three-field 0.6 projects. The README loop comes from `scripts/reel/preview.mjs` during release. Keep preview assets out of the repository and npm tarball.

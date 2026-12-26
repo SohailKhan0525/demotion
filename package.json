@@ -1,7 +1,7 @@
 {
   "name": "@demotion/cli",
   "version": "0.7.0",
-  "description": "Create product demo videos from code. Customize a launch film offline, export a 1080p MP4, or animate React scenes with Remotion.",
+  "description": "Make product videos in code with React and Remotion. Start with an AI agent brief or an offline editor, render an MP4 and review the frames locally.",
   "license": "MIT",
   "author": "Qofeno Labs",
   "repository": {
@@ -38,6 +38,10 @@
     "template/src",
     "template/package.json",
     "template/README.md",
+    "template/AGENTS.md",
+    "template/VIDEO-BRIEF.md",
+    "template/CLAUDE.md",
+    "template/_dot_github/copilot-instructions.md",
     "template/remotion.config.ts",
     "template/tsconfig.json",
     "template/_dot_gitignore",
@@ -61,7 +65,7 @@
   },
   "config": {
     "remotionVersion": "4.0.528",
-    "showcaseTag": "v0.7.0"
+    "showcaseTag": "v0.8.0"
   },
   "scripts": {
     "dev": "remotion studio src/index.ts",
@@ -108,6 +112,7 @@
     "demo-video",
     "animation",
     "product-demo",
+    "ai-agents",
     "video-generator",
     "canvas",
     "ffmpeg"

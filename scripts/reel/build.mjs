@@ -30,6 +30,7 @@ const licenses = [source("../../LICENSE"), ...fonts.map(([, , , slug]) =>
 const html = source("player.html")
   .replace("/* renderer */", () => outputFiles[0].text)
   .replace("/* typefaces */", () => faces.join("\n"))
+  .replace('/* brief */""', () => JSON.stringify(source("../../template/VIDEO-BRIEF.md")).replaceAll("<", "\\u003c"))
   .replace("<!-- licenses -->", () => `<!--\n${licenses.join("\n")}\n-->`);
 
 mkdirSync(file("../../dist/"), { recursive: true });

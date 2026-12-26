@@ -13,6 +13,10 @@ Motion graphics, written in code.
 
 Usage:
   npx ${pkg.name} init <folder>    create a new video project in <folder>
+  npx ${pkg.name} agents [--brief | --install]
+                                print the video guide or brief, or install both
+  npx ${pkg.name} review <video.mp4> [sheet.jpg]
+                                sample a local render for visual review
   npx ${pkg.name} launch [file.html] [options]
                                 create an offline film (see launch --help)
   npx ${pkg.name} render <launch.html> [output.mp4]
@@ -54,6 +58,19 @@ if (!cmd || cmd === "--help" || cmd === "-h") {
   console.log(HELP);
 } else if (cmd === "--version" || cmd === "-v") {
   console.log(pkg.version);
+} else if (cmd === "agents" || cmd === "review") {
+  try {
+    if (cmd === "agents") {
+      const { agents } = await import("./agents.js");
+      agents(args);
+    } else {
+      const { review } = await import("./review.js");
+      await review(args);
+    }
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+  }
 } else if (cmd === "showcase") {
   const usage = `Usage: npx ${pkg.name} showcase`;
   if (args.length === 1 && ["--help", "-h"].includes(args[0])) {
@@ -207,6 +224,7 @@ Quote a folder name containing spaces, for example: npx ${pkg.name} init "My Vid
   fs.copyFileSync(path.join(pkgRoot, "LICENSE"), path.join(target, "DEMOTION-LICENSE.txt"));
   console.log(`✔ Created ${arg}/`);
   console.log("✔ Copied fonts to public/fonts");
+  console.log("Creating with AI? Start with VIDEO-BRIEF.md and AGENTS.md.");
   // Quote paths for the shell instructions, including leading dashes and apostrophes.
   const shellPath = arg.startsWith("-") ? target : arg;
   const cdPath = /^[a-zA-Z0-9_./-]+$/.test(shellPath)

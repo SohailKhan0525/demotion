@@ -106,7 +106,8 @@ export const LaunchShot: React.FC<{ id: LaunchShotId }> = ({ id }) => {
       { at: 0.2, text: INIT_CMD, prompt: true, type: 1.25 },
       { at: 1.55, text: "✔ Created my-video/", color: T.accent },
       { at: 1.75, text: "✔ Copied fonts to public/fonts" },
-      { at: 2, text: "Next: cd my-video && npm install && npm start" },
+      { at: 1.9, text: "Creating with AI? Start with VIDEO-BRIEF.md and AGENTS.md." },
+      { at: 2.1, text: "Next: cd my-video && npm install && npm start" },
       { at: 2.3, text: "Starter code: MIT License (DEMOTION-LICENSE.txt)." },
     ]} /></Center><Caption>LOCAL CLI · THE GENERATED PROJECT INSTALLS ITS TOOLKIT FROM NPM</Caption></>;
     case "codepanel": return <Center><CodePanel file="src/MyVideo.tsx · actual starter" lines={MYVIDEO} at={0.1} over={2.6} fontSize={32} height={830} /></Center>;

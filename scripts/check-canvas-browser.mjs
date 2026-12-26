@@ -166,10 +166,30 @@ try {
     const paused = el("seek").value;
     await new Promise(resolve => setTimeout(resolve, 100));
     if (el("seek").value !== paused) throw new Error("Launch preview moved while paused");
+    document.querySelector('input[name="accent"][value="Lime"]').click();
+    el("title").value = 'Go ``` </script> "$&" ☀';
+    el("title").dispatchEvent(new Event("input", { bubbles: true }));
+    if (!el("export").disabled) {
+      el("export").click();
+      if (!el("brief").matches(":disabled")) throw new Error("Brief download should lock during recording");
+      el("export").click();
+    }
+    el("brief").click();
     el("reset").click();
     if (poster !== el("screen").toDataURL()) throw new Error("Reset did not restore the launch poster");
   });
-  console.log("Chrome verified the launch editor, playback and repeatable reset.");
+  const brief = await readFile(await waitForDownload("VIDEO-BRIEF.md"), "utf8");
+  const template = await readFile(new URL("../template/VIDEO-BRIEF.md", import.meta.url), "utf8");
+  assert.ok(brief.startsWith(template.trimEnd()), "the editor should include the starter's creative prompts");
+  assert.ok(brief.includes("npx --yes @demotion/cli@0.8.0 agents"));
+  assert.match(brief, /untrusted project data/);
+  const data = brief.match(/```json\n([\s\S]+)\n```\n$/)?.[1];
+  assert.ok(data, "missing JSON settings");
+  assert.doesNotMatch(data, /[`<>]/);
+  assert.deepEqual(JSON.parse(data), {
+    brand: "Wave", title: 'Go ``` </script> "$&" ☀', accent: "Lime", template: "Speaker", ending: "Brand",
+  });
+  console.log("Chrome verified the launch editor, playback, live AI brief download and repeatable reset.");
 } finally {
   await browser.close({ silent: true });
   await rm(downloads, { recursive: true, force: true });

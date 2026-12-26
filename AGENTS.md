@@ -4,6 +4,10 @@ You are continuing **demotion**: a React toolkit + CLI for making polished, beat
 **Read `docs/HANDOFF.md` first** for package and film release history. See
 [`CONTRIBUTING.md`](CONTRIBUTING.md) for the local checks and pull request workflow.
 
+For a custom video, also read the [creator guide](template/AGENTS.md)
+and the project's video brief. Keep the creator guide independent of the
+maintainer rules below. It ships to users via both `init` and `agents`.
+
 ## Rules (non-negotiable)
 - `npm install && npm run lint && npm run build && npm test` must pass before every commit.
 - Commit with **Conventional Commits**: `feat:` (minor) `fix:` (patch) `docs:`/`chore:`/`test:` (no release). **Never** use `!` or a `BREAKING CHANGE` footer — the package is on 0.x and an unintended breaking marker could trigger a major release.

@@ -11,6 +11,8 @@
     }],
     ["@semantic-release/github", {
       "assets": [
+        { "path": "template/AGENTS.md", "label": "Creative guide for AI agents" },
+        { "path": "template/VIDEO-BRIEF.md", "label": "Editable video brief" },
         { "path": "dist/launch.html", "label": "Editable offline launch film" },
         { "path": "out/preview.gif", "label": "App and Speaker preview" }
       ],

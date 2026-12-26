@@ -1,6 +1,6 @@
 # Make a launch video
 
-[Download the offline editor](https://github.com/SohailKhan0525/demotion/releases/download/v0.7.0/launch.html) · [Watch the app demo](https://github.com/SohailKhan0525/demotion/releases/download/v0.7.0/demotion-showcase.mp4) · [Inspect the frames](https://github.com/SohailKhan0525/demotion/releases/download/v0.7.0/frame-review.zip) · [Browse the source](https://github.com/SohailKhan0525/demotion/tree/v0.7.0/scripts/reel)
+[Download the offline editor](https://github.com/SohailKhan0525/demotion/releases/download/v0.8.0/launch.html) · [Watch the app demo](https://github.com/SohailKhan0525/demotion/releases/download/v0.8.0/demotion-showcase.mp4) · [Inspect the frames](https://github.com/SohailKhan0525/demotion/releases/download/v0.8.0/frame-review.zip) · [Browse the source](https://github.com/SohailKhan0525/demotion/tree/v0.8.0/scripts/reel)
 
 Open the downloaded HTML locally. The editor starts on the product reveal at frame 310. Change the brand, title and accent to see the new design. Switch templates without losing your copy. Tempo, the focus timer, and Forma, the speaker, are fictional examples drawn from code. The templates illustrate a timer and a physical speaker. For a different interface or product, you can [edit the drawing code](#follow-a-frame-back-to-its-source) or [start a React project](../../README.md#build-a-custom-video-with-react).
 
@@ -15,6 +15,7 @@ Leave **Use my branding throughout** off to see Demotion turn a few lines of cod
 | Left or right arrow on the timeline | Step through the film one frame at a time. |
 | Sound | Toggle the synthesized score for playback and browser recording. |
 | Save project as HTML | Download another offline copy containing your changes. |
+| Save AI brief | Download `VIDEO-BRIEF.md` with the five current settings and editable prompts for a [custom film](../../README.md#make-a-video-with-an-ai-agent). |
 | Save frame | Save a 1920 × 1080 PNG at the playhead. |
 | Export clip | Record the 1280 × 720 preview in real time. Keep the tab visible until recording finishes. |
 
@@ -25,8 +26,8 @@ Your browser determines the clip format, frame rate and audio support. Save the 
 Use Node.js 22.14+ and npm. The first command creates the app demo. The second creates a separate product film.
 
 ```sh
-npx --yes @demotion/cli@0.7.0 launch
-npx --yes @demotion/cli@0.7.0 launch orbit.html --template speaker --brand Orbit --title "Press play." --accent blue --ending brand
+npx --yes @demotion/cli@0.8.0 launch
+npx --yes @demotion/cli@0.8.0 launch orbit.html --template speaker --brand Orbit --title "Press play." --accent blue --ending brand
 ```
 
 | Option | Choices | Default |
@@ -44,7 +45,7 @@ Use quotes around names containing spaces. If the output file exists, choose a n
 Install FFmpeg with libx264 and ffprobe. Check that `ffmpeg -version` and `ffprobe -version` run in the terminal. From the directory containing your saved project, run the following command with your own filenames.
 
 ```sh
-npx --yes @demotion/cli@0.7.0 render orbit.html orbit.mp4
+npx --yes @demotion/cli@0.8.0 render orbit.html orbit.mp4
 ```
 
 Omit the second path to write `launch.mp4`. The CLI draws 720 frames at 1920 × 1080 and verifies the H.264 picture, 48 kHz stereo AAC sound and fast-start metadata before copying the result. Allow space for a temporary encode and the final file. This render always includes sound, independent of the browser mute button.

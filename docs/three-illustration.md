@@ -4,7 +4,7 @@
 0.3.0. They use Three.js geometry, React Three Fiber, and Remotion's `ThreeCanvas`.
 The main `@demotion/cli` entry has no Three.js dependency.
 
-Use the starter to create a React 18 / Remotion 4.0.528 project. [Starter instructions](../README.md#quick-start)
+Use the starter to create a React 18 / Remotion 4.0.528 project. [Starter instructions](../README.md#build-a-custom-video-with-react)
 
 In the generated `my-video` directory, install the tested 3D dependencies.
 
@@ -163,7 +163,7 @@ grain remain available without multiplying WebGL renders.
 
 ## Verification
 
-`node --test test/illustration-three.test.mjs` checks actual geometry, raycasts
+In the Demotion checkout, `node --test test/illustration-three.test.mjs` checks actual geometry, raycasts
 through a hole, front-face winding, depth, bevel dimensions, common centering,
 input/tessellation limits, camera/reveal seeking and beat rounding, reduced
 motion, ancestor SVG opacity/display, and the example's public TypeScript API.

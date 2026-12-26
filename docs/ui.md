@@ -29,6 +29,6 @@ the latest started line has an accent border. Optional `colors` contains
 `background`, `text`, and `accent`; optional dimensions and `fontSize` control
 layout. Long lines are clipped rather than reflowed, so fit them to the panel.
 
-Run `npm run dev` and select **UI** for the two-shot component study. This is a
+In the Demotion source checkout, run `npm run dev` and select **UI** for the two-shot component study. This is a
 utility preview, not the finished launch film. Tests cover frame seeking, timing,
 Unicode typing, source preservation, escaping, and highlight selection.
