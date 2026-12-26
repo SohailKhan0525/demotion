@@ -45,10 +45,13 @@ try {
     const time = document.querySelector("#time").textContent;
     change("position", "2", "input");
     play.click();
-    await nextFrame();
-    await nextFrame();
+    // A headless browser may deliver several callbacks with the same timestamp.
+    // Wait for visible progress beyond the range control's 0.01-beat rounding.
+    const deadline = performance.now() + 3000;
+    while (Number(position.value) <= 2 && performance.now() < deadline) await nextFrame();
     play.click();
     const pausedAt = Number(position.value);
+    await new Promise(resolve => setTimeout(resolve, 80));
     await nextFrame();
     const paused = play.textContent === "Play" && Number(position.value) === pausedAt;
     change("position", "8.5", "input");
@@ -123,6 +126,32 @@ try {
   assert.ok(union > 100 && intersection / union > .88, "the decoded clip should show the edited title");
   assert.equal(await page.evaluate(() => document.querySelector("#position").value), "8.5");
   console.log("Chrome verified editor controls, exact PNG download and a full, decodable custom WebM.");
+  // Check the actual packaged launch editor in the same offline browser.
+  await page.goto({ url: new URL("../dist/launch.html", import.meta.url).href, timeout: 15000 });
+  await page.evaluate(async () => {
+    const el = id => document.getElementById(id);
+    const wait = async condition => {
+      const deadline = performance.now() + 8000;
+      while (!condition()) {
+        if (performance.now() >= deadline) throw new Error("Editor stalled. " + el("message").textContent);
+        await new Promise(resolve => setTimeout(resolve, 30));
+      }
+    };
+    await wait(() => !el("png").disabled);
+    const poster = el("screen").toDataURL();
+    el("brand").value = "Wave";
+    el("brand").dispatchEvent(new Event("input", { bubbles: true }));
+    if (poster === el("screen").toDataURL()) throw new Error("Brand control did not change the poster");
+    el("play").click();
+    await wait(() => Number(el("seek").value) > 2 && el("play").title === "Pause");
+    el("play").click();
+    const paused = el("seek").value;
+    await new Promise(resolve => setTimeout(resolve, 100));
+    if (el("seek").value !== paused) throw new Error("Launch preview moved while paused");
+    el("reset").click();
+    if (poster !== el("screen").toDataURL()) throw new Error("Reset did not restore the launch poster");
+  });
+  console.log("Chrome verified the launch editor, playback and repeatable reset.");
 } finally {
   await browser.close({ silent: true });
   await rm(downloads, { recursive: true, force: true });
