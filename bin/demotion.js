@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// demotion CLI — create a video project, an offline demo or a soundtrack.
+// demotion CLI — create a project, render a film or synthesize a soundtrack.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -13,7 +13,10 @@ Motion graphics, written in code.
 
 Usage:
   npx ${pkg.name} init <folder>    create a new video project in <folder>
-  npx ${pkg.name} launch [file.html] copy the editable, offline launch film
+  npx ${pkg.name} launch [file.html] [options]
+                                create an offline film (see launch --help)
+  npx ${pkg.name} render <launch.html> [output.mp4]
+                                export a launch project with stereo audio
   npx ${pkg.name} demo [file.html] copy the editable, offline Canvas launch demo
   npx ${pkg.name} showcase         print links to the toolkit film, guide and tagged source
   npx ${pkg.name} --help           show this help
@@ -74,11 +77,65 @@ ${repo}/blob/${tag}/docs/showcase/README.md
 Download the editable source
 ${repo}/archive/refs/tags/${tag}.zip`);
   }
-} else if (cmd === "demo" || cmd === "launch") {
+} else if (cmd === "launch" || cmd === "render") {
   const launch = cmd === "launch";
-  const usage = launch ? `Usage: npx ${pkg.name} launch [file.html]
-Copies the editable launch film. The default filename is launch.html.`
-    : `Usage: npx ${pkg.name} demo [file.html]
+  const usage = launch ? `Usage: npx ${pkg.name} launch [file.html] [options]
+Creates an editable, offline film in launch.html by default.
+  --brand <name>       1–14 characters
+  --title <text>       1–32 characters
+  --accent <color>     orange, blue or lime
+  --template <scene>   app or speaker
+  --ending <cut>       brand for a product-only film, demotion for the CLI demo
+
+  npx ${pkg.name} launch --brand Orbit --title "Press play." --template speaker --ending brand orbit.html`
+    : `Usage: npx ${pkg.name} render <launch.html> [output.mp4]
+Renders the settings saved in your HTML project to launch.mp4 by default.
+Install FFmpeg with ffmpeg and ffprobe on PATH. Existing files are preserved.`;
+  let target;
+  try {
+    const { parseArgs } = await import("node:util");
+    const options = { help: { type: "boolean", short: "h" } };
+    if (launch) {
+      for (const key of ["brand", "title", "accent", "template", "ending"]) options[key] = { type: "string" };
+    }
+    const { values: { help, ...settings }, positionals: files } = parseArgs({ args, options, allowPositionals: true });
+    if (help) {
+      console.log(usage);
+      process.exit(0);
+    }
+    if (files.some(file => !file.trim()) || (launch ? files.length > 1 : files.length < 1 || files.length > 2)) {
+      throw new Error(usage);
+    }
+    target = launch ? files[0] ?? "launch.html" : files[1] ?? "launch.mp4";
+    if (fs.lstatSync(target, { throwIfNoEntry: false })) throw new Error(`${target} already exists. Choose a new filename.`);
+    const { launchHTML, readProject } = await import("../dist/project.js");
+    if (launch) {
+      fs.writeFileSync(target, launchHTML(settings), { flag: "wx" });
+      console.log(`Created ${target}. Open it in a browser to edit, play or save a frame.`);
+    } else {
+      const [source] = files;
+      if (!fs.statSync(source, { throwIfNoEntry: false })?.isFile()) {
+        throw new Error(`Expected a saved HTML project at ${source}. Run demotion launch to create one.`);
+      }
+      if (!/\.mp4$/i.test(target)) throw new Error("Use an .mp4 filename for the rendered film.");
+      const project = readProject(source);
+      const { spawnSync } = await import("node:child_process");
+      for (const tool of ["ffmpeg", "ffprobe"]) {
+        if (spawnSync(tool, ["-version"], { stdio: "ignore" }).status !== 0) {
+          throw new Error(`Cannot run ${tool}. Install FFmpeg with ffmpeg and ffprobe on PATH, then try again.`);
+        }
+      }
+      const { renderMovie } = await import("../dist/render.js");
+      await renderMovie(project, path.resolve(target));
+      console.log(`Created ${target}.`);
+    }
+  } catch (error) {
+    console.error(error.code === "EEXIST" ? `${target} already exists. Choose a new filename.` : error.message);
+    if (error.code?.startsWith("ERR_PARSE_ARGS")) console.error(usage);
+    process.exitCode = 1;
+  }
+} else if (cmd === "demo") {
+  const usage = `Usage: npx ${pkg.name} demo [file.html]
 Copies the offline title editor. The default filename is canvas-launch.html.`;
   if (args.length === 1 && ["--help", "-h"].includes(args[0])) {
     console.log(usage);
@@ -89,10 +146,10 @@ Copies the offline title editor. The default filename is canvas-launch.html.`;
     console.error(usage);
     process.exit(1);
   }
-  const filename = launch ? "launch.html" : "canvas-launch.html";
+  const filename = "canvas-launch.html";
   const target = files[0] ?? filename;
   try {
-    fs.copyFileSync(path.join(pkgRoot, launch ? "dist" : "examples", filename), target, fs.constants.COPYFILE_EXCL);
+    fs.copyFileSync(path.join(pkgRoot, "examples", filename), target, fs.constants.COPYFILE_EXCL);
   } catch (error) {
     console.error(error.code === "EEXIST" ? `${target} already exists. Choose a new filename.` : error.message);
     process.exit(1);

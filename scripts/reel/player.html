@@ -7,9 +7,11 @@
 <script id="project">
 // Edit these values directly or open this file in a browser.
 const project = {
-  brand: "Forma",
-  title: "In full color.",
-  accent: "Orange"
+  brand: "Tempo",
+  title: "Find your focus.",
+  accent: "Orange",
+  template: "App",
+  ending: "Demotion"
 };
 </script>
 <style>
@@ -33,7 +35,7 @@ const project = {
   button {cursor: pointer; font-size: 14px; font-weight: 550; justify-content: center}
   button:hover:enabled {background: #F2F0EA17}
   button:disabled, fieldset:disabled {opacity: .55; cursor: default}
-  :focus-visible, .swatches label:focus-within {outline: 2px solid var(--chalk); outline-offset: 3px}
+  :focus-visible, .choices label:has(:focus-visible) {outline: 2px solid var(--chalk); outline-offset: 3px}
   svg {width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round}
   #export {background: var(--spark); color: var(--ink); font-weight: 650; border-color: transparent}
   #export:enabled:hover {background: color-mix(in srgb, var(--spark), var(--chalk) 20%)}
@@ -46,19 +48,42 @@ const project = {
   #sound[aria-pressed="true"] .mute, #sound[aria-pressed="false"] .waves {display: none}
   #seek {width: 100%; min-width: 40px; cursor: pointer; accent-color: var(--spark)}
   #time {font: 12px var(--mono); white-space: nowrap; margin-left: 6px}
-  .settings {justify-content: space-between; margin: -6px 0 22px}
+  #scenes {display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; margin-top: 14px}
+  #scenes button {border: 0; border-radius: 6px; padding: 0 5px; gap: 7px; font-size: 13px; color: var(--soft)}
+  #scenes [aria-hidden] {font: 11px var(--mono); color: #F2F0EA99}
+  #scenes [aria-current] {background: #FF4B1F1A; box-shadow: inset 0 -2px var(--spark); color: var(--chalk)}
+  #scenes [aria-current] [aria-hidden] {color: var(--spark)}
+  .shortcuts {display: flex; align-items: center; gap: 14px; margin-top: 15px; font-size: 12px; color: var(--soft)}
+  kbd {font: 11px var(--mono); padding: 1px 5px; border: 1px solid var(--line); border-radius: 4px; margin-right: 4px}
+  #frame {font: 12px var(--mono); margin-left: auto}
+  .settings {justify-content: space-between; margin: -6px 0 12px}
   h1 {font-size: 22px; letter-spacing: -.04em; font-weight: 570; margin: 0}
   label, legend {display: block; padding: 0; font-size: 14px; color: var(--soft)}
-  input[type=text] {width: 100%; display: block; font-size: 16px; color: var(--chalk); margin: 9px 0 22px; height: 46px}
-  .swatches {margin: 10px 0 28px; gap: 6px}
-  .swatches label {display: flex; align-items: center; justify-content: center; gap: 7px; flex: 1; font-size: 13px;
-    cursor: pointer; height: 42px; border-radius: 8px; border: 1px solid var(--line)}
-  .swatches label:has(:checked) {color: var(--chalk); border-color: var(--chalk); background: #F2F0EA0A}
+  input[type=text] {width: 100%; display: block; font-size: 16px; color: var(--chalk); margin: 7px 0 16px}
+  .choices {margin: 8px 0 16px; gap: 6px}
+  .choices label {position: relative; display: flex; align-items: center; justify-content: center; gap: 7px; flex: 1; font-size: 13px;
+    cursor: pointer; min-height: 42px; border-radius: 8px; border: 1px solid var(--line)}
+  .choices label:hover {background: #F2F0EA08}
+  .choices label:has(:checked) {color: var(--chalk); border-color: var(--chalk); background: #F2F0EA0A}
   input[type=radio] {appearance: none; cursor: pointer; width: 15px; height: 15px; border-radius: 50%; background: var(--color); outline: none}
+  #templates label {flex-direction: column; gap: 4px; padding: 8px 0; font-weight: 550}
+  #templates svg {width: 68px; height: 44px; stroke-width: 1; color: var(--chalk)}
+  #templates input {position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 7px}
+  #templates label:has(:checked)::after {content: ""; position: absolute; top: 7px; right: 9px; width: 4px; height: 8px;
+    border: solid var(--chalk); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg)}
+  .ending {display: flex; gap: 9px; align-items: start; color: var(--chalk); cursor: pointer; margin: 2px 0 16px; line-height: 18px}
+  .ending small {display: block; font-size: 13px; color: var(--soft); margin-top: 4px}
+  #ending {flex: none; width: 17px; height: 17px; accent-color: var(--spark); cursor: pointer}
   #save {width: 100%}
   #message {color: var(--soft); font-size: 14px; line-height: 1.45}
+  details {font-size: 14px; line-height: 1.45; border-top: 1px solid var(--line); padding-top: 12px}
+  summary {font-weight: 560; cursor: pointer}
+  details p {color: var(--soft); margin: 9px 0}
+  details code {display: block; padding: 12px; background: #F2F0EA0C; font: 12px/1.6 var(--mono);
+    overflow-wrap: anywhere; border-radius: 6px; user-select: all}
+  #download:not([hidden]) {display: block; margin-bottom: 12px}
   a {color: var(--chalk); text-underline-offset: 3px}
-  @media (min-width: 851px) and (max-height: 760px) {
+  @media (min-width: 851px) and (max-height: 800px) {
     header {padding: 14px 0}
     main {margin: 18px 0}
   }
@@ -69,6 +94,12 @@ const project = {
     .settings {margin-bottom: 12px}
     #transport {gap: 4px}
   }
+  @media (max-width: 600px) {
+    #scenes {grid-template-columns: repeat(3, 1fr); margin-top: 10px}
+    #scenes button {height: 36px}
+    .shortcuts {font-size: 11px; gap: 9px; margin-top: 10px}
+  }
+  @media (pointer: coarse), (max-width: 365px) {.shortcuts {display: none}}
   @media (max-width: 520px) {
     .logo {font-size: 22px; gap: 5px}
     .logo svg {width: 24px}
@@ -96,7 +127,7 @@ const project = {
   <section aria-label="Launch film">
     <canvas id="screen" width="1280" height="720" aria-label="Launch film preview"></canvas>
     <fieldset id="transport" disabled>
-      <button id="play" aria-label="Play" title="Play">
+      <button id="play" aria-label="Play" aria-keyshortcuts="Space" title="Play">
         <svg aria-hidden="true" viewBox="0 0 18 18"><path class="start" d="M4 1.5 17 9 4 16.5Z"/><path class="pause" d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg>
       </button>
       <button id="restart" class="plain" aria-label="Restart" title="Restart"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 1 7"/></svg></button>
@@ -105,9 +136,22 @@ const project = {
           <path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="waves" d="M16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/><path class="mute" d="m16 9 6 6m0-6-6 6"/>
         </svg>
       </button>
-      <input id="seek" type="range" min="0" max="719" value="310" aria-label="Seek by frame">
+      <input id="seek" type="range" min="0" max="719" value="310" aria-label="Seek by frame" aria-keyshortcuts="ArrowLeft ArrowRight">
       <span id="time"></span>
     </fieldset>
+    <fieldset id="scenes" aria-label="Jump to scene" disabled>
+      <button data-frame="50" data-end="90"><span aria-hidden="true">01</span>Intro</button>
+      <button data-frame="165" data-end="210"><span aria-hidden="true">02</span><span id="intro-type">Code</span></button>
+      <button data-frame="310" data-end="360"><span aria-hidden="true">03</span>Reveal</button>
+      <button data-frame="423" data-end="480"><span aria-hidden="true">04</span>Action</button>
+      <button data-frame="540" data-end="600"><span aria-hidden="true">05</span>Title</button>
+      <button data-frame="675" data-end="720"><span aria-hidden="true">06</span>Ending</button>
+    </fieldset>
+    <div class="shortcuts">
+      <span><kbd>Space</kbd>Play or pause</span>
+      <span><kbd>←</kbd><kbd>→</kbd>Step one frame</span>
+      <span id="frame"></span>
+    </div>
   </section>
   <section aria-label="Launch settings">
     <fieldset id="editor" disabled>
@@ -115,20 +159,78 @@ const project = {
         <h1>Project</h1>
         <button id="reset" class="plain">Reset</button>
       </div>
+      <fieldset>
+        <legend>Template</legend>
+        <div id="templates" class="row choices">
+          <label>
+            <input type="radio" name="template" value="App">
+            <svg aria-hidden="true" viewBox="0 0 68 44">
+              <g transform="rotate(-15 34 22)" stroke="none">
+                <rect x="9" y="6" width="26" height="30" rx="6" fill="var(--tone)"/>
+                <path d="M14 29v-5m4 5V16m4 13v-9" stroke="var(--chalk)" stroke-width="2"/>
+              </g>
+              <g transform="rotate(15 34 22)" stroke="none">
+                <rect x="37" y="6" width="21" height="30" rx="5" fill="var(--chalk)"/>
+                <path d="M45 14h9m-9 5h9m-9 5h6" stroke="var(--ink)" stroke-width="2"/>
+              </g>
+              <rect x="22" y="1" width="24" height="42" rx="6" fill="var(--ink)"/>
+              <path d="M31 5h6M30 38h8"/>
+              <circle cx="34" cy="21" r="7" stroke-opacity=".2" stroke-width="3"/>
+              <path d="M34 14a7 7 0 1 1-6.4 9.8" stroke="var(--tone)" stroke-width="3"/>
+            </svg>
+            App
+          </label>
+          <label>
+            <input type="radio" name="template" value="Speaker">
+            <svg aria-hidden="true" viewBox="0 0 68 44">
+              <defs>
+                <pattern id="mesh" width="3" height="3" patternUnits="userSpaceOnUse">
+                  <circle cx="1.5" cy="1.5" r=".8" fill="var(--ink)" stroke="none"/>
+                </pattern>
+                <linearGradient id="case" x2=".85" y2="1">
+                  <stop stop-color="var(--chalk)"/><stop offset=".7" stop-color="var(--chalk)" stop-opacity=".65"/>
+                  <stop offset="1" stop-color="var(--chalk)"/>
+                </linearGradient>
+              </defs>
+              <g stroke="none">
+                <rect x="8" y="4" width="55" height="32" rx="6" fill="var(--chalk)"/>
+                <rect x="5" y="7" width="55" height="33" rx="6" fill="var(--ink)"/>
+                <rect x="5" y="7" width="55" height="33" rx="6" fill="url(#case)"/>
+                <rect x="8" y="10" width="34" height="27" rx="4" fill="var(--tone)"/>
+                <rect x="8" y="10" width="34" height="27" rx="4" fill="url(#mesh)"/>
+                <circle cx="51" cy="22" r="6" fill="var(--ink)"/>
+                <circle cx="51" cy="22" r="5" fill="url(#case)"/>
+                <path d="M52 20l2-2m-7 14h1m3 0h1m3 0h1" stroke="var(--ink)" stroke-width="1.4"/>
+              </g>
+            </svg>
+            Speaker
+          </label>
+        </div>
+      </fieldset>
       <label>Brand<input id="brand" type="text" maxlength="14" autocomplete="off"></label>
       <label>Title<input id="title" type="text" maxlength="32" autocomplete="off"></label>
       <fieldset>
         <legend>Accent</legend>
-        <div class="row swatches">
+        <div class="row choices">
           <label><input type="radio" name="accent" value="Orange" style="--color:var(--spark)">Orange</label>
           <label><input type="radio" name="accent" value="Blue" style="--color:var(--field)">Blue</label>
           <label><input type="radio" name="accent" value="Lime" style="--color:var(--lime)">Lime</label>
         </div>
       </fieldset>
+      <label class="ending">
+        <input id="ending" type="checkbox" aria-labelledby="branding-label" aria-describedby="branding-help">
+        <span><span id="branding-label">Use my branding throughout</span><small id="branding-help">Replace the code intro and Demotion credits with your product.</small></span>
+      </label>
       <button id="save"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6M9 16h4"/></svg>Save project as HTML</button>
     </fieldset>
     <p id="message" role="status">Loading preview…</p>
     <a id="download" hidden>Download clip</a>
+    <details>
+      <summary>Export a 1080p MP4 at 60 fps</summary>
+      <p>Save the project as HTML. With Node.js 22.14+, npm, FFmpeg and ffprobe installed, run this in the saved file’s folder. Use its actual filename.</p>
+      <code>npx --yes @demotion/cli@0.7.0 render launch.html film.mp4</code>
+      <p>The MP4 includes sound even when the preview is muted.</p>
+    </details>
     <noscript>Enable JavaScript to run the offline editor.</noscript>
   </section>
 </main>
@@ -138,6 +240,8 @@ const project = {
 const el = id => document.getElementById(id);
 const canvas = el("screen"), context = canvas.getContext("2d"), seek = el("seek");
 const brand = el("brand"), title = el("title"), options = [...document.getElementsByName("accent")];
+const templates = [...document.getElementsByName("template")], ending = el("ending");
+const scenes = [...el("scenes").querySelectorAll("button")];
 const play = el("play"), record = el("export"), message = el("message"), download = el("download");
 const frames = Number(seek.max) + 1, fps = 60, poster = 310;
 const makeCanvas = (width, height) => Object.assign(document.createElement("canvas"), {width, height});
@@ -148,7 +252,7 @@ const supported = types => typeof MediaRecorder === "function" && canvas.capture
 const silentFormat = supported(["video/webm;codecs=vp8", "video/webm", "video/mp4"]);
 const stereoFormat = canPlayAudio && AudioContext.prototype.createMediaStreamDestination
   && supported(["video/webm;codecs=vp8,opus", "video/webm;codecs=vp9,opus", "video/mp4;codecs=avc1.42E01E,mp4a.40.2"]);
-let draw, source, animation, cancelRecording, audio, voice, score;
+let draw, source, animation, cancelRecording, audio, voice, score, currentScene;
 let firstPlay = true, useSound = canPlayAudio, session = 0;
 
 function hint() {
@@ -164,11 +268,11 @@ function setSound(enabled) {
   sound.title = !canPlayAudio ? "Sound unavailable" : enabled ? "Mute" : "Unmute";
 }
 
-// Synthesize off the UI thread. Only a change in the number of typed characters
-// changes the score. The buffer stays in memory and is never saved into the HTML.
+// Synthesize off the UI thread. Cache the mix for this cut and typing rhythm.
+// The buffer stays in memory and is never saved into the HTML.
 function scoreFor(values) {
-  const count = Array.from(values.title).length;
-  if (score?.count !== count) {
+  const key = [values.template, values.ending, Array.from(values.title).length].join("/");
+  if (score?.key !== key) {
     const code = el("renderer").textContent + `
       onmessage = event => {
         const {left, right, sampleRate} = Demotion.renderScore(event.data);
@@ -182,7 +286,7 @@ function scoreFor(values) {
       worker.onerror = reject;
       worker.postMessage(values);
     }).finally(() => { worker?.terminate(); URL.revokeObjectURL(url); });
-    score = {count, result};
+    score = {key, result};
   }
   return score.result;
 }
@@ -200,11 +304,25 @@ function settings() {
   return {
     brand: brand.value.trim() || "Untitled",
     title: title.value.trim() || "Untitled",
-    accent: options.find(option => option.checked).value
+    accent: options.find(option => option.checked).value,
+    template: templates.find(option => option.checked).value,
+    ending: ending.checked ? "Brand" : "Demotion"
   };
+}
+function updateChoices() {
+  const accent = options.find(option => option.checked);
+  el("templates").style.setProperty("--tone", accent.style.getPropertyValue("--color"));
+  el("intro-type").textContent = ending.checked ? "Teaser" : "Code";
 }
 function show(frame) {
   seek.value = frame;
+  const scene = scenes.find(button => frame < Number(button.dataset.end));
+  if (scene !== currentScene) {
+    currentScene?.removeAttribute("aria-current");
+    scene.setAttribute("aria-current", "step");
+    currentScene = scene;
+  }
+  el("frame").textContent = "Frame " + frame;
   const seconds = frame === frames - 1 ? frames / fps : frame / fps;
   el("time").textContent = seconds.toFixed(2) + " / 12.00 s";
   seek.setAttribute("aria-valuetext", "Frame " + frame + ", " + seconds.toFixed(2) + " seconds");
@@ -265,7 +383,15 @@ function reset() {
   firstPlay = true;
   brand.value = String(project.brand).slice(0, brand.maxLength);
   title.value = String(project.title).slice(0, title.maxLength);
-  (options.find(option => option.value === project.accent) || options[0]).checked = true;
+  function select(group, value) {
+    const match = group.find(option => option.value.toLowerCase() === String(value).toLowerCase());
+    (match || group[0]).checked = true;
+  }
+  select(options, project.accent);
+  // Version 0.6 had a single speaker template and Demotion credits.
+  select(templates, project.template ?? "Speaker");
+  ending.checked = String(project.ending).toLowerCase() === "brand";
+  updateChoices();
   show(poster);
 }
 play.onclick = () => {
@@ -278,13 +404,38 @@ sound.onclick = () => {
   if (play.title === "Pause") start(Number(seek.value));
 };
 el("restart").onclick = () => start(0);
-seek.oninput = () => { pause(); firstPlay = false; show(Number(seek.value)); };
+function jump(frame) {
+  pause();
+  firstPlay = false;
+  show(Math.max(0, Math.min(frames - 1, frame)));
+}
+seek.oninput = () => jump(Number(seek.value));
+for (const button of scenes) {
+  button.onclick = event => {
+    jump(Number(button.dataset.frame));
+    if (event.detail) seek.focus({preventScroll: true});
+  };
+}
+document.addEventListener("keydown", event => {
+  if (el("transport").disabled || event.defaultPrevented || event.isComposing ||
+      event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+      event.target.closest?.("input:not([type=range]), textarea, select, [contenteditable]")) return;
+  if (event.key === " " && !event.target.closest?.("button, a")) {
+    event.preventDefault();
+    if (!event.repeat) play.click();
+  } else if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+    event.preventDefault();
+    jump(Number(seek.value) + (event.key === "ArrowLeft" ? -1 : 1));
+  }
+});
 el("reset").onclick = reset;
-el("editor").oninput = () => {
+el("editor").oninput = event => {
   pause();
   removeClip();
-  if (seek.value === seek.max) firstPlay = true;
-  show(firstPlay ? poster : Number(seek.value));
+  updateChoices();
+  firstPlay = true;
+  const atCredits = ending.checked && Number(seek.value) >= 645 && event.target.name !== "template";
+  show(event.target === ending || atCredits ? 675 : poster);
 };
 
 function save(blob, name) {
@@ -312,7 +463,7 @@ el("save").onclick = () => {
 };
 
 function lock(locked) {
-  el("transport").disabled = el("editor").disabled = el("png").disabled = locked;
+  el("transport").disabled = el("scenes").disabled = el("editor").disabled = el("png").disabled = locked;
   record.disabled = !silentFormat;
   record.querySelector("span").textContent = locked ? "Cancel export" : "Export clip";
 }

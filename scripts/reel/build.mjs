@@ -34,3 +34,11 @@ const html = source("player.html")
 
 mkdirSync(file("../../dist/"), { recursive: true });
 writeFileSync(file("../../dist/launch.html"), html);
+
+// Bundle the same film and parsing code used by source renders for npm users.
+// Keep the native Canvas binding external so npm selects the correct platform.
+await build({
+  entryPoints: { project: fileURLToPath(file("project.mjs")), render: fileURLToPath(file("encode.mjs")) },
+  outdir: fileURLToPath(file("../../dist/")), bundle: true, format: "esm", platform: "node",
+  target: "node22", external: ["@napi-rs/canvas"],
+});

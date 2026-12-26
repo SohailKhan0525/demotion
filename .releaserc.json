@@ -10,7 +10,10 @@
       "message": "chore(release): ${nextRelease.version} [skip ci]\n\n${nextRelease.notes}"
     }],
     ["@semantic-release/github", {
-      "assets": [{ "path": "dist/launch.html", "label": "Editable offline launch film" }],
+      "assets": [
+        { "path": "dist/launch.html", "label": "Editable offline launch film" },
+        { "path": "out/preview.gif", "label": "App and Speaker preview" }
+      ],
       "successCommentCondition": false,
       "failCommentCondition": false,
       "releasedLabels": false

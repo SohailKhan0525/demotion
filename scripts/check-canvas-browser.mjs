@@ -142,6 +142,24 @@ try {
     el("brand").value = "Wave";
     el("brand").dispatchEvent(new Event("input", { bubbles: true }));
     if (poster === el("screen").toDataURL()) throw new Error("Brand control did not change the poster");
+    const app = el("screen").toDataURL();
+    document.querySelector('input[name="template"][value="Speaker"]').click();
+    if (el("brand").value !== "Wave" || app === el("screen").toDataURL()) {
+      throw new Error("Switching templates should preserve text and redraw the product");
+    }
+    const nav = document.querySelectorAll("#scenes button");
+    if (nav.length !== 6) throw new Error("Missing chapter buttons");
+    for (const button of nav) {
+      button.click();
+      if (el("seek").value !== button.dataset.frame || button.getAttribute("aria-current") !== "step") {
+        throw new Error("Scene navigation did not move the playhead");
+      }
+    }
+    const originalEnd = el("screen").toDataURL();
+    el("ending").click();
+    if (el("seek").value !== "675" || originalEnd === el("screen").toDataURL()) {
+      throw new Error("The branded cut should change the closing shot");
+    }
     el("play").click();
     await wait(() => Number(el("seek").value) > 2 && el("play").title === "Pause");
     el("play").click();

@@ -34,7 +34,7 @@ test("the offline launch editor includes its renderer, score, editable project, 
   assert.equal(scripts.length, 3);
   const code = id => scripts.find(([, name]) => name === id)[2];
   const project = runInNewContext(code("project") + "\nJSON.stringify(project)");
-  assert.deepEqual(JSON.parse(project), { brand: "Forma", title: "In full color.", accent: "Orange" });
+  assert.deepEqual(JSON.parse(project), { brand: "Tempo", title: "Find your focus.", accent: "Orange", template: "App", ending: "Demotion" });
   // Run the exact browser bundle with no DOM, as it runs inside the audio worker.
   const renderer = new Script("(() => {\n" + code("renderer") + "\nreturn Demotion; })()").runInThisContext();
   assert.equal(typeof renderer.createFilm, "function");
@@ -52,4 +52,17 @@ test("the offline launch editor includes its renderer, score, editable project, 
     assert.ok(html.includes(readFileSync(`public/fonts/licenses/OFL-${license}.txt`, "utf8")));
   }
   assert.ok(html.includes(readFileSync("LICENSE", "utf8")));
+});
+
+test("the README preview, editor instructions and release request agree on one edition", () => {
+  const pkg = JSON.parse(readFileSync("package.json", "utf8"));
+  const tag = pkg.config.showcaseTag;
+  const release = JSON.parse(readFileSync(".github/npm-release-request.json", "utf8"));
+  if (release.film === "showcase") assert.equal("v" + release.version, tag);
+  const readme = readFileSync("README.md", "utf8");
+  const html = readFileSync("dist/launch.html", "utf8");
+  assert.ok(html.includes("npx --yes " + pkg.name + "@" + tag.slice(1) + " render launch.html film.mp4"));
+  for (const file of ["preview.gif", "launch.html", "demotion-showcase.mp4"]) {
+    assert.ok(readme.includes("/releases/download/" + tag + "/" + file));
+  }
 });

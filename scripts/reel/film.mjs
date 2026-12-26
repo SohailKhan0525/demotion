@@ -3,6 +3,7 @@ import { clamp01, prog } from "../../src/core/math.ts";
 import { accent, box, chalk, circle, grey, ink, mono, move, paint, pop, ramp, spark, TAU, tint, type } from "./design.mjs";
 import { lightField, emulsion } from "./room.mjs";
 import { buildSpeaker } from "./speaker.mjs";
+import { appScene, brandCard, buildPhone, teaser } from "./app.mjs";
 import { parade } from "./posters.mjs";
 
 export { clock, beats };
@@ -59,9 +60,9 @@ function editor(c, b, project, hot) {
   type(c, "launch.html", 672, 65, 36, grey(.85), mono);
   for (let i = 0; i < 3; i++) circle(c, 1315 + i * 19, 51, 4, grey(.53));
   const active = 2;
-  const line = i => 221 + i * 103;
+  const line = i => 185 + i * 81;
   c.fillStyle = grey(.096);
-  c.fillRect(0, line(active) - 72, 1410, 99);
+  c.fillRect(0, line(active) - 57, 1410, 78);
   const title = Array.from(JSON.stringify(project.title).slice(1, -1));
   const count = Math.floor(title.length * prog(b, 3.88, 1.49));
   const prop = tint(chalk, hot, .15);
@@ -72,11 +73,13 @@ function editor(c, b, project, hot) {
     [["const ", key], ["project ", prop], ["= {", sign]],
     [["  brand: ", prop], [JSON.stringify(project.brand), value], [",", sign]],
     [["  title: ", prop], ['"' + title.slice(0, count).join(""), value], ['"', value], [",", sign]],
-    [["  accent: ", prop], [JSON.stringify(project.accent), value]],
+    [["  accent: ", prop], [JSON.stringify(project.accent), value], [",", sign]],
+    [["  template: ", prop], [JSON.stringify(project.template ?? "Speaker"), value], [",", sign]],
+    [["  ending: ", prop], [JSON.stringify(project.ending ?? "Demotion"), value]],
     [["};", sign]],
   ];
   const widest = Math.max(25, title.length + 12, JSON.stringify(project.brand).length + 10);
-  const size = Math.min(62, 1920 / widest);
+  const size = Math.min(57, 1920 / widest);
   lines.forEach((tokens, i) => {
     const t = pop(b, 2.69 + i * .07, 1.02, .68);
     const y = line(i);
@@ -95,7 +98,7 @@ function editor(c, b, project, hot) {
 
 // A halftone screen moving over a wave. The wave also acts as the mask that
 // wipes away the product shot, so the last grille dots become the paper screen.
-function paper(c, b, hot) {
+function paper(c, b, hot, words) {
   const rise = move(b, 14.84, 1.5);
   const sweep = move(b, 17.07, 2.7);
   const down = move(b, 19.05, 1.22);
@@ -144,7 +147,7 @@ function paper(c, b, hot) {
       c.restore();
     }
   }
-  phrase(c, ["Get", "a", "launch", "film."], b, 16.13, 19.39, ink, 124);
+  phrase(c, words, b, 16.13, 19.39, ink, 124);
 }
 
 function signature(c, b) {
@@ -182,8 +185,8 @@ export function createFilm(makeCanvas) {
   const exposure = makeCanvas(W, H);
   const sample = exposure.getContext("2d");
   const plate = makeCanvas(W, H);
-  let room, roomKey, speaker, modelKey;
-  return (ctx, frame, project, quality = false) => {
+  let room, roomKey, phone, speaker, modelKey;
+  return (ctx, frame, project, quality = false, texture = true) => {
     frame = Math.max(0, Math.min(clock.duration(beats) - 1, frame));
     const b = clock.beats(frame);
     const hot = paint(project.accent);
@@ -192,22 +195,35 @@ export function createFilm(makeCanvas) {
       room = lightField(makeCanvas, size, hot);
       roomKey = hot + size;
     }
-    if (b >= 6.8 && b < 16.5 && modelKey !== hot + project.brand) {
+    const app = project.template === "App";
+    const branded = project.ending === "Brand";
+    if (app && b >= 6.8 && b < 16.5) phone ??= buildPhone(makeCanvas);
+    if (!app && b >= (branded ? 2.4 : 6.8) && b < 16.5 && modelKey !== hot + project.brand) {
       speaker = buildSpeaker(makeCanvas, hot, project.brand);
       modelKey = hot + project.brand;
     }
     const scene = (c, time) => {
-      if (time < 3) phrase(c, ["Start", "with", "code."], time, .41, 2.88, chalk, 122);
-      if (time > 2.48 && time < 7.45) editor(c, time, project, hot);
-      if (time >= 6.9 && time < 16.4) {
+      if (time < 3) phrase(c, branded ? ["Meet", project.brand] : ["Start", "with", "code."], time, .41, 2.88, chalk, branded ? Math.min(132, 1560 / (4 + project.brand.length)) : 122);
+      if (time > 2.48 && time < 7.45) {
+        if (branded) teaser(c, project, hot, speaker, time);
+        else editor(c, time, project, hot);
+      }
+      if (app && time >= 6.9 && time < 16.4) appScene(c, project, phone, hot, time);
+      else if (time >= 6.9 && time < 16.4) {
         c.save();
         const enter = move(time, 6.91, 1.06);
         c.translate(2130 * (1 - enter), 0);
         parade(c, project, speaker, hot, time);
         c.restore();
       }
-      if (time > 14.84 && time < 20.27) paper(c, time, hot);
-      if (time > 19.72) signature(c, time);
+      if (time > 14.84 && time < 20.27) {
+        const words = branded ? (app ? ["One", "tap", "to", "focus."] : ["Sound", "in", "motion."]) : ["Get", "a", "launch", "film."];
+        paper(c, time, hot, words);
+      }
+      if (time > 19.72) {
+        if (branded) brandCard(c, project, time, hot);
+        else signature(c, time);
+      }
     };
     ctx.save();
     ctx.scale(ctx.canvas.width / W, ctx.canvas.height / H);
@@ -227,7 +243,7 @@ export function createFilm(makeCanvas) {
       }
       ctx.globalAlpha = 1;
     } else scene(ctx, b);
-    grain(ctx, Math.floor(frame), b > 2.8 && b < 15.9 ? .17 : .31);
+    if (texture) grain(ctx, Math.floor(frame), b > 2.8 && b < 15.9 ? .17 : .31);
     ctx.restore();
   };
 }

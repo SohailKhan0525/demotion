@@ -29,6 +29,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const request = process.env.GITHUB_EVENT_NAME === "push"
     ? JSON.parse(fs.readFileSync(".github/npm-release-request.json", "utf8")) : undefined;
   const expected = expectedReleaseVersion(process.env.GITHUB_EVENT_NAME, process.env.EXPECTED_RELEASE_VERSION, request);
+  // Render the linked README preview from this checkout. Keep it out of npm.
+  await import("./reel/preview.mjs");
   const { default: semanticRelease } = await import("semantic-release");
   await releaseWithGuard(semanticRelease, expected);
 }

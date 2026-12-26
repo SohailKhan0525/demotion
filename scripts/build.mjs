@@ -41,4 +41,4 @@ await build({
 });
 execSync("npx tsc -p tsconfig.build.json", { stdio: "inherit" });
 await import("./reel/build.mjs");
-console.log("built dist/index.js, dist/three.js, dist/audio.js, dist/types/ and dist/launch.html");
+console.log("built dist/index.js, dist/three.js, dist/audio.js, dist/types/, dist/launch.html, dist/project.js and dist/render.js");

@@ -13,6 +13,10 @@ Demotion is built on [Remotion](https://www.remotion.dev) (separate license, see
 
 The 2D illustration tools use [`@remotion/paths`](https://github.com/remotion-dev/remotion/tree/main/packages/paths) (MIT). It is installed as a dependency with its own license text. The optional 3D illustration tools use Three.js's SVGLoader and geometry utilities under Three.js's MIT license.
 
+## Local MP4 export
+
+The CLI uses [@napi-rs/canvas](https://github.com/Brooooooklyn/canvas) for local drawing. npm installs this dependency and its platform package with their own notices. The MP4 command invokes a user-installed FFmpeg and ffprobe. Demotion does not distribute FFmpeg.
+
 ## Safari frame geometry
 
 The browser frame in `src/components/Safari.tsx` includes SVG geometry from the [Magic UI Safari component](https://magicui.design/docs/components/safari). [Upstream license](https://github.com/magicuidesign/magicui/blob/main/LICENSE.md)

@@ -1,35 +1,44 @@
-# demotion
+# Demotion
 
-Make product launch videos in code. Demotion is an MIT-licensed toolkit for timing React scenes to a beat, animating SVGs, and rendering motion graphics on your computer with Remotion.
+Turn a product name and headline into a 12-second launch video. Choose an app or a speaker, edit it offline, then export an MP4 with sound. Every shot is drawn in code.
 
-[![CI](https://github.com/SohailKhan0525/demotion/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/SohailKhan0525/demotion/actions/workflows/ci.yml)
+[**Download the editor**](https://github.com/SohailKhan0525/demotion/releases/download/v0.7.0/launch.html) · [Watch the film](https://github.com/SohailKhan0525/demotion/releases/download/v0.7.0/demotion-showcase.mp4) · [npm](https://www.npmjs.com/package/@demotion/cli) · [MIT license](LICENSE) · [Contribute](CONTRIBUTING.md)
 
-[![Watch the 12-second Demotion product demo](https://github.com/SohailKhan0525/demotion/releases/download/v0.6.0/poster.png)](https://github.com/SohailKhan0525/demotion/releases/download/v0.6.0/demotion-showcase.mp4)
+[![An orange focus timer starts a session, then blue posters zoom in on a speaker. Watch the full Demotion film.](https://github.com/SohailKhan0525/demotion/releases/download/v0.7.0/preview.gif)](https://github.com/SohailKhan0525/demotion/releases/download/v0.7.0/demotion-showcase.mp4)
 
-[Watch the film](https://github.com/SohailKhan0525/demotion/releases/download/v0.6.0/demotion-showcase.mp4) · [Download the offline editor](https://github.com/SohailKhan0525/demotion/releases/download/v0.6.0/launch.html) · [Rebuild each shot](docs/showcase/README.md)
+## Make your first video
 
-## Quick start
+Open the downloaded `launch.html` in your browser. Change the brand, switch between **App** and **Speaker**, and select **Use my branding throughout** to replace the code intro and Demotion credits. Press **Play** to watch from the start. No account, uploads or installation required.
 
-**Make the demo yours.** Open the downloaded HTML file, or use Node.js 22.14+ and npm to create it locally.
+- **Save project as HTML** keeps an editable copy with your settings, fonts and sound generator.
+- **Export clip** records a 720p preview on supported browsers. Keep the tab visible during recording.
+- **Save frame** downloads the current frame as a 1920 × 1080 PNG.
+
+### Render a full-quality MP4
+
+With Node.js 22.14+ and npm, create a branded project in an empty directory. Skip the first command if you already saved your own HTML. Use your file's name in the second command.
 
 ```sh
-npx --yes @demotion/cli@0.6.0 launch
+npx --yes @demotion/cli@0.7.0 launch orbit.html --template speaker --brand Orbit --title "Press play." --accent blue --ending brand
+npx --yes @demotion/cli@0.7.0 render orbit.html orbit.mp4
 ```
 
-Open `launch.html` in a browser. Change the name printed on the speaker, type a headline and choose a color. Press Play to see the code turn into campaign posters. **Save project as HTML** keeps your edits in a new offline file. **Save frame** exports a full HD PNG. **Export clip** records the preview on supported browsers.
+The second command needs FFmpeg with libx264 and ffprobe on your PATH. It writes a **1080p, 60 fps MP4** with stereo audio and six chapters. Both commands protect existing files. To start from the app demo, run `npx @demotion/cli launch`.
 
-The speaker, light, lettering and stereo score are generated from code. For a 60 fps MP4 of your saved project, follow the [render guide](docs/showcase/README.md#render-at-60-fps).
+[All options and shortcuts](docs/showcase/README.md) · [How the shots work](docs/showcase/README.md#follow-a-frame-back-to-its-source) · [Report a problem](https://github.com/SohailKhan0525/demotion/issues/new/choose)
 
-**Start a React video.**
+## Build a custom video with React
+
+Use the React toolkit for your own scenes, SVG animation, charts, captions and beat-synced transitions. The starter opens in Remotion Studio.
 
 ```sh
-npx --yes @demotion/cli@0.6.0 init my-video
+npx --yes @demotion/cli@0.7.0 init my-video
 cd my-video
 npm install
 npm start
 ```
 
-**Explore the toolkit.** Run `npx @demotion/cli showcase` for the current film and source links, or `npx @demotion/cli demo` for the [earlier title editor](docs/canvas-film/README.md). The [longer toolkit tour](docs/showcase/source-reel.md) demonstrates the React components.
+[Component reference](#components-and-timing) · [Illustration examples](docs/illustration.md) · [Longer toolkit tour](docs/showcase/source-reel.md) · [CI results](https://github.com/SohailKhan0525/demotion/actions/workflows/ci.yml)
 
 ## Create a video project from this checkout
 
@@ -85,7 +94,7 @@ Change the text and colors here. Change the composition settings in
 lengths and composition duration consistent. `ensureFontsLoaded()` is already
 called by the starter, using files copied into `public/fonts`.
 
-## The 0.3 illustration tools
+## Animate an SVG
 
 [Watch the original 0.3 illustration film](https://github.com/SohailKhan0525/demotion/releases/download/update-030/demotion-update-030.mp4).
 
@@ -104,7 +113,7 @@ install the [optional 3D dependencies](#optional-3d) before using them.
 
 The [starter instructions](#create-a-video-project-from-this-checkout) install these APIs from your checkout.
 
-## Since 0.2.0: data stories and captions
+## Data stories and captions
 
 Available since `@demotion/cli@0.2.0`: `CountUp`, `BarChart`,
 `CaptionTrack`, `LowerThird` and `ProgressRing`. They share the scene engine's beat
@@ -122,7 +131,7 @@ that works with the published package.
 
 ## Components and timing
 
-For an existing Remotion project, install the release with `npm install @demotion/cli@0.6.0`, or install your local tarball to test changes.
+For an existing Remotion project, install the release with `npm install @demotion/cli@0.7.0`, or install your local tarball to test changes.
 
 Import from `@demotion/cli`:
 

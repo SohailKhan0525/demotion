@@ -15,6 +15,10 @@ The CLI executable remains demotion. Generated projects depend on and import
 optional /three exports. Verify publication against the public registry; a
 successful dry run or source push alone does not publish a package.
 
+## App and speaker demos, npm 0.7.0
+
+See the [launch guide](showcase/README.md) for the App and Speaker templates, branded cuts and CLI MP4 exports. The Node renderer and offline editor share one film. The CLI reads five literal settings and also accepts three-field 0.6 projects. The README loop comes from `scripts/reel/preview.mjs` during release. Keep preview assets out of the repository and npm tarball.
+
 ## Product demo and npm 0.6.0
 
 The [launch film guide](showcase/README.md) covers the offline editor, original score, source scenes and full-quality render. The release uses the existing showcase job for the 12-second cut. The GitHub release also includes the HTML built by `npm run build`. The build stages fonts from Fontsource and includes the existing licenses. Keep generated fonts and media out of Git.
