@@ -1,3 +1,10 @@
+# [0.6.0](https://github.com/SohailKhan0525/demotion/compare/v0.5.1...v0.6.0) (2026-12-26)
+
+
+### Features
+
+* build an editable product launch film with the new launch command ([4b61cf9](https://github.com/SohailKhan0525/demotion/commit/4b61cf9fb2daa49236fbcff40cc77d9986448df8))
+
 ## [0.5.1](https://github.com/SohailKhan0525/demotion/compare/v0.5.0...v0.5.1) (2026-11-19)
 
 
