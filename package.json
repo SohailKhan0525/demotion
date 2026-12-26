@@ -1,6 +1,6 @@
 {
   "name": "@demotion/cli",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Make product videos in code with React and Remotion. Start with an AI agent brief or an offline editor, render an MP4 and review the frames locally.",
   "license": "MIT",
   "author": "Qofeno Labs",

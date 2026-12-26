@@ -1,3 +1,10 @@
+# [0.8.0](https://github.com/SohailKhan0525/demotion/compare/v0.7.0...v0.8.0) (2026-12-26)
+
+
+### Features
+
+* give video agents a creative brief, project instructions and frame review ([9cd9eee](https://github.com/SohailKhan0525/demotion/commit/9cd9eee870871e27df960c6930f072b3b88fc7cb))
+
 # [0.7.0](https://github.com/SohailKhan0525/demotion/compare/v0.6.0...v0.7.0) (2026-12-26)
 
 
