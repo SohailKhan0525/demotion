@@ -1,6 +1,6 @@
 {
   "name": "@demotion/cli",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Create product demo videos from code. Customize a launch film offline, export a 1080p MP4, or animate React scenes with Remotion.",
   "license": "MIT",
   "author": "Qofeno Labs",

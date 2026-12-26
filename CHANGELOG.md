@@ -1,3 +1,10 @@
+# [0.7.0](https://github.com/SohailKhan0525/demotion/compare/v0.6.0...v0.7.0) (2026-12-26)
+
+
+### Features
+
+* create branded app and speaker demos and render 1080p MP4s from the CLI ([b979072](https://github.com/SohailKhan0525/demotion/commit/b979072773e321323c165caba3aa3cafbc2dcd17))
+
 # [0.6.0](https://github.com/SohailKhan0525/demotion/compare/v0.5.1...v0.6.0) (2026-12-26)
 
 
